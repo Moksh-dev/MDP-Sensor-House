@@ -1,0 +1,74 @@
+﻿field,publisher_group,publisher_unit,observed_type,missing_values,missing_percent,source_mapping_note
+Date_UTC,Time scale,yyyy-mm-dd hh:mm:ss (UTC per publisher schema),datetime,0,0.0000,Matched to publisher Table 4.
+T_a,Weather data,°C,numeric,3034,2.0863,Matched to publisher Table 4.
+RH_a,Weather data,%,numeric,3034,2.0863,Matched to publisher Table 4.
+P_a,Weather data,Pa,numeric,3034,2.0863,Matched to publisher Table 4.
+S_GH,Weather data,W/m2,numeric,3034,2.0863,Matched to publisher Table 4.
+S_DH,Weather data,W/m2,numeric,3034,2.0863,Matched to publisher Table 4.
+S_BN,Weather data,W/m2,numeric,3034,2.0863,Matched to publisher Table 4.
+S_Al,Weather data,deg,numeric,3034,2.0863,Matched to publisher Table 4.
+S_Az,Weather data,deg,numeric,3034,2.0863,Matched to publisher Table 4.
+WD,Weather data,deg,numeric,0,0.0000,Matched to publisher Table 4.
+WS,Weather data,m/s,numeric,0,0.0000,Matched to publisher Table 4.
+N_K,Building data,/,numeric,0,0.0000,Matched to publisher Table 4.
+N_LR,Building data,/,numeric,0,0.0000,Matched to publisher Table 4.
+Met_Mean_P,Building data,Not stated in Table 4,numeric,0,0.0000,"Listed in publisher Table 4, but no unit is supplied there."
+Injec_1,Building data,l/h,numeric,0,0.0000,Matched to publisher Table 4.
+Injec_2,Building data,l/h,numeric,0,0.0000,Matched to publisher Table 4.
+Injec_3,Building data,l/h,numeric,0,0.0000,Matched to publisher Table 4.
+Win_N,Building data,/,boolean/categorical,0,0.0000,Matched to publisher Table 4.
+Win_S,Building data,/,boolean/categorical,0,0.0000,Matched to publisher Table 4.
+Win_W,Building data,/,boolean/categorical,0,0.0000,Matched to publisher Table 4.
+Win_E,Building data,/,boolean/categorical,0,0.0000,Matched to publisher Table 4.
+Door_K,Building data,/,boolean/categorical,0,0.0000,Matched to publisher Table 4.
+Door_LR,Building data,/,boolean/categorical,0,0.0000,Matched to publisher Table 4.
+Win_Conf,Building data,/,text/categorical,0,0.0000,Matched to publisher Table 4.
+isOpen,Unmapped in publisher table,Not stated,boolean/categorical,0,0.0000,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+Q_MV_in,Building data,m3/s,numeric,0,0.0000,Matched to publisher Table 4.
+V_LR,Building data,m3,numeric,0,0.0000,Matched to publisher Table 4.
+V_K,Building data,m3,numeric,0,0.0000,Matched to publisher Table 4.
+T_SC,Measured temperature and relative humidity,°C,numeric,92,0.0633,Matched to publisher Table 4.
+RH_SC,Measured temperature and relative humidity,%,numeric,92,0.0633,Matched to publisher Table 4.
+AS_SC,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_SC,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_Ext,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+RH_E_210,Measured temperature and relative humidity,Not stated in Table 4,numeric,92,0.0633,"Listed in publisher Table 4, but no unit is supplied there."
+T_E_210,Measured temperature and relative humidity,°C,numeric,92,0.0633,Matched to publisher Table 4.
+RH_E_70,Measured temperature and relative humidity,%,numeric,92,0.0633,Matched to publisher Table 4.
+T_E_70,Measured temperature and relative humidity,°C,numeric,92,0.0633,Matched to publisher Table 4.
+AS_E_210,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+AS_E_140,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_E_140,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_E_70,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_E_210,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+AS_IndoorLR_150,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+AD_IndoorLR_150,Measured air speed and direction,deg,numeric,92,0.0633,Matched to publisher Table 4.
+T_W_210,Measured temperature and relative humidity,°C,numeric,92,0.0633,Matched to publisher Table 4.
+RH_W_210,Measured temperature and relative humidity,%,numeric,92,0.0633,Matched to publisher Table 4.
+AS_W_210,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+T_W_70,Measured temperature and relative humidity,°C,numeric,92,0.0633,Matched to publisher Table 4.
+RH_W_70,Measured temperature and relative humidity,%,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_W_70,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_W_140,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_W_210,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+AS_W_140,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+T_N_70,Measured temperature and relative humidity,°C,numeric,92,0.0633,Matched to publisher Table 4.
+RH_N_70,Measured temperature and relative humidity,%,numeric,92,0.0633,Matched to publisher Table 4.
+AS_N_210,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_N_140,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_N_210,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+T_N_210,Measured temperature and relative humidity,°C,numeric,92,0.0633,Matched to publisher Table 4.
+RH_N_210,Measured temperature and relative humidity,%,numeric,92,0.0633,Matched to publisher Table 4.
+AS_N_140,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+CO2_N_70,Measured CO2,ppm,numeric,92,0.0633,Matched to publisher Table 4.
+AS_DoorK_150,Measured air speed and direction,m/s,numeric,92,0.0633,Matched to publisher Table 4.
+AD_DoorK_150,Measured air speed and direction,deg,numeric,92,0.0633,Matched to publisher Table 4.
+AS_AD_Ext_Position,Unmapped in publisher table,Not stated,text/categorical,0,0.0000,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AS_Ext_N_150,Unmapped in publisher table,Not stated,numeric,103380,71.0882,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AD_Ext_N_150,Unmapped in publisher table,Not stated,numeric,103380,71.0882,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AS_Ext_E_150,Unmapped in publisher table,Not stated,numeric,127570,87.7222,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AD_Ext_E_150,Unmapped in publisher table,Not stated,numeric,127570,87.7222,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AS_Ext_S_150,Unmapped in publisher table,Not stated,numeric,97140,66.7973,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AD_Ext_S_150,Unmapped in publisher table,Not stated,numeric,97140,66.7973,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AS_Ext_W_150,Unmapped in publisher table,Not stated,numeric,108277,74.4556,Present in the CSV but absent from publisher Table 4; confirm semantics before use.
+AD_Ext_W_150,Unmapped in publisher table,Not stated,numeric,108277,74.4556,Present in the CSV but absent from publisher Table 4; confirm semantics before use.

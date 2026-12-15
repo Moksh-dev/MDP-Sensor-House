@@ -1,0 +1,85 @@
+{
+  "weights": {
+    "indoor_outdoor_temperature": 12,
+    "thermal_time_series": 10,
+    "thermal_mass_envelope": 12,
+    "ventilation_information": 20,
+    "humidity_weather": 10,
+    "data_completeness": 8,
+    "temporal_resolution": 8,
+    "source_credibility": 8,
+    "license_access": 5,
+    "project_relevance": 7
+  },
+  "ratings_scale": "Each criterion is rated 0–5. Scores are rounded from sum(weight × rating / 5), out of 100. Missing or not reported evidence is not assumed present.",
+  "dataset_ratings": {
+    "window_opening_daylit_office_v2": {
+      "ratings": {"indoor_outdoor_temperature":5,"thermal_time_series":5,"thermal_mass_envelope":1,"ventilation_information":4,"humidity_weather":4,"data_completeness":4,"temporal_resolution":5,"source_credibility":5,"license_access":5,"project_relevance":5},
+      "basis": "Two years of one-minute indoor/outdoor climate and 20 event-based window states; observational behavior, not randomized benefit labels."
+    },
+    "iob_testhouse_ventilation_v2": {
+      "ratings": {"indoor_outdoor_temperature":5,"thermal_time_series":4,"thermal_mass_envelope":1,"ventilation_information":5,"humidity_weather":5,"data_completeness":3,"temporal_resolution":5,"source_credibility":5,"license_access":5,"project_relevance":5},
+      "basis": "Locally inspected 145,425-row one-minute naturally ventilated test-house series with weather, window/door states, CO2, temperature, RH and air speed; 900,318 missing cells and typical-use schedules, not randomized benefit labels."
+    },
+    "twin_houses_annex58_exp1": {
+      "ratings": {"indoor_outdoor_temperature":5,"thermal_time_series":4,"thermal_mass_envelope":4,"ventilation_information":2,"humidity_weather":4,"data_completeness":4,"temporal_resolution":5,"source_credibility":5,"license_access":5,"project_relevance":4},
+      "basis": "Full-scale dynamic thermal-response validation with weather/internal gains; not a natural-window intervention."
+    },
+    "nist_nzertf": {
+      "ratings": {"indoor_outdoor_temperature":5,"thermal_time_series":5,"thermal_mass_envelope":3,"ventilation_information":3,"humidity_weather":5,"data_completeness":4,"temporal_resolution":5,"source_credibility":5,"license_access":4,"project_relevance":4},
+      "basis": "Year-scale residential test facility data with indoor/outdoor climate, solar/wind, ventilation/HVAC and energy; selected subsystem archives are large and mainly mechanical."
+    },
+    "annex81_six_buildings_v3": {
+      "ratings": {"indoor_outdoor_temperature":4,"thermal_time_series":5,"thermal_mass_envelope":2,"ventilation_information":2,"humidity_weather":3,"data_completeness":3,"temporal_resolution":4,"source_credibility":5,"license_access":5,"project_relevance":4},
+      "basis": "Six heterogeneous building records include indoor climate, energy and PRBS thermal excitation; schemas and control modes vary."
+    },
+    "zenodo_dsf_6187723_complete": {
+      "ratings": {"indoor_outdoor_temperature":4,"thermal_time_series":1,"thermal_mass_envelope":3,"ventilation_information":5,"humidity_weather":3,"data_completeness":4,"temporal_resolution":1,"source_credibility":5,"license_access":5,"project_relevance":3},
+      "basis": "Acquired 49-run steady-state façade experiment with opening factor and measured airflow/surface response; small component-scale study, not room dynamics."
+    },
+    "zenodo_dsf_5808012_dynamic": {
+      "ratings": {"indoor_outdoor_temperature":4,"thermal_time_series":3,"thermal_mass_envelope":3,"ventilation_information":4,"humidity_weather":4,"data_completeness":3,"temporal_resolution":2,"source_credibility":5,"license_access":5,"project_relevance":3},
+      "basis": "Controlled façade steady-state and dynamic profile data; file endpoint timed out and schema was not locally inspected."
+    },
+    "uci_appliances_energy_374": {
+      "ratings": {"indoor_outdoor_temperature":5,"thermal_time_series":4,"thermal_mass_envelope":1,"ventilation_information":0,"humidity_weather":4,"data_completeness":5,"temporal_resolution":4,"source_credibility":5,"license_access":5,"project_relevance":4},
+      "basis": "Locally verified 19,735-row multi-zone temperature/RH and weather series at 10-minute intervals; no ventilation or material fields."
+    },
+    "thermbuild_fraunhofer_2026": {
+      "ratings": {"indoor_outdoor_temperature":5,"thermal_time_series":4,"thermal_mass_envelope":3,"ventilation_information":3,"humidity_weather":4,"data_completeness":3,"temporal_resolution":4,"source_credibility":5,"license_access":2,"project_relevance":4},
+      "basis": "Two homes measured for 15 months plus simulations; the reviewed record gives only generic Creative Commons wording and includes a very large simulation archive."
+    },
+    "openei_thermostat_79": {
+      "ratings": {"indoor_outdoor_temperature":2,"thermal_time_series":5,"thermal_mass_envelope":0,"ventilation_information":2,"humidity_weather":0,"data_completeness":4,"temporal_resolution":4,"source_credibility":5,"license_access":3,"project_relevance":2},
+      "basis": "79-apartment indoor temperature/RH and HVAC state, 10-minute data; reviewed record did not identify outdoor temperature or natural-vent actions."
+    },
+    "ashrae_global_comfort": {
+      "ratings": {"indoor_outdoor_temperature":3,"thermal_time_series":1,"thermal_mass_envelope":0,"ventilation_information":0,"humidity_weather":2,"data_completeness":4,"temporal_resolution":1,"source_credibility":5,"license_access":3,"project_relevance":3},
+      "basis": "Large comfort-response database useful for context, but observations are not continuous building interventions and current terms need checking."
+    },
+    "harvard_clinic_building": {
+      "ratings": {"indoor_outdoor_temperature":4,"thermal_time_series":3,"thermal_mass_envelope":0,"ventilation_information":0,"humidity_weather":2,"data_completeness":3,"temporal_resolution":3,"source_credibility":4,"license_access":2,"project_relevance":4},
+      "basis": "Paper reports hourly multi-zone indoor temperature and energy; the original repository record, terms and paired weather fields were not reviewed."
+    },
+    "ashrae_climate_design": {
+      "ratings": {"indoor_outdoor_temperature":0,"thermal_time_series":0,"thermal_mass_envelope":0,"ventilation_information":0,"humidity_weather":5,"data_completeness":5,"temporal_resolution":0,"source_credibility":5,"license_access":2,"project_relevance":5},
+      "basis": "Credible design-climate statistics support boundary context but are not measured time series and require a paid licence."
+    },
+    "bgi2_energy": {
+      "ratings": {"indoor_outdoor_temperature":0,"thermal_time_series":4,"thermal_mass_envelope":0,"ventilation_information":0,"humidity_weather":3,"data_completeness":4,"temporal_resolution":3,"source_credibility":5,"license_access":4,"project_relevance":2},
+      "basis": "Hourly energy meters, weather and building metadata for many buildings; no zone temperature or natural-ventilation status."
+    },
+    "oedi_ac_outage_2026": {
+      "ratings": {"indoor_outdoor_temperature":3,"thermal_time_series":3,"thermal_mass_envelope":1,"ventilation_information":0,"humidity_weather":2,"data_completeness":1,"temporal_resolution":3,"source_credibility":4,"license_access":1,"project_relevance":3},
+      "basis": "Potential indoor-temperature recovery data during AC outages, but the OEDI record is awaiting curation and the archive was unavailable."
+    },
+    "bpie_eu_bso": {
+      "ratings": {"indoor_outdoor_temperature":0,"thermal_time_series":0,"thermal_mass_envelope":0,"ventilation_information":0,"humidity_weather":0,"data_completeness":4,"temporal_resolution":0,"source_credibility":5,"license_access":3,"project_relevance":1},
+      "basis": "Aggregate stock statistics only; no synchronized sensor time series or room-level interventions."
+    },
+    "kaggle_building_mirrors": {
+      "ratings": {"indoor_outdoor_temperature":1,"thermal_time_series":2,"thermal_mass_envelope":0,"ventilation_information":0,"humidity_weather":1,"data_completeness":1,"temporal_resolution":2,"source_credibility":2,"license_access":1,"project_relevance":1},
+      "basis": "Search results and mirrors are heterogeneous; no item with sufficiently verified provenance, schema and licence was selected."
+    }
+  }
+}

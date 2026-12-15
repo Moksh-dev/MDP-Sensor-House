@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "project": "MDP Sensor House — thermal behaviour and intelligent ventilation",
+  "research_as_of": "2026-12-06",
+  "datasets": [
+    {
+      "id": "uci_appliances_energy_374",
+      "name": "Appliances Energy Prediction",
+      "original_source": "UCI Machine Learning Repository",
+      "original_url": "https://archive.ics.uci.edu/dataset/374/appliancesenergyprediction",
+      "download_url": "https://archive.ics.uci.edu/static/public/374/appliances+energy+prediction.zip",
+      "doi": "10.24432/C5VC8G",
+      "license": "CC BY 4.0",
+      "category": "indoor_outdoor_temperature",
+      "status": "acquired_verified",
+      "local_files": [
+        {
+          "path": "research/datasets/raw/indoor_outdoor_temperature/uci_appliances_energy_374/appliances+energy+prediction.zip",
+          "format": "ZIP",
+          "size_bytes": 11979507,
+          "sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+          "verified": true
+        }
+      ],
+      "variables_reported": [
+        "date",
+        "indoor temperatures T1-T9",
+        "indoor RH_1-RH_9",
+        "local outdoor-side T6/RH_6",
+        "airport weather T_out/RH_out/Press_mm_hg/Windspeed/Visibility/Tdewpoint",
+        "Appliances",
+        "lights",
+        "rv1",
+        "rv2"
+      ],
+      "format": "ZIP containing CSV",
+      "published_size": "UCI lists CSV as 11.4 MB; acquired official ZIP is 11,979,507 bytes",
+      "sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+      "acquired_at_utc": "2026-12-06T12:47:33+00:00",
+      "size_bytes": 11979507,
+      "extracted": {
+        "path": "research/datasets/interim/uci_appliances_energy_374",
+        "created": true,
+        "note": "archive extracted and CRC-verified"
+      }
+    },
+    {
+      "id": "window_opening_daylit_office_v2",
+      "name": "Measurement data on the window opening behavior and climate in a strongly daylit office building, Version 2",
+      "original_source": "Mendeley Data",
+      "original_url": "https://data.mendeley.com/datasets/jvg8dmm3xp/2",
+      "download_url": "https://data.mendeley.com/public-api/zip/jvg8dmm3xp/download/2",
+      "raw_filename": "window_opening_daylit_office_v2.zip",
+      "doi": "10.17632/jvg8dmm3xp.2",
+      "license": "CC BY 4.0",
+      "category": "natural_ventilation",
+      "status": "failed_or_pending",
+      "local_files": [],
+      "variables_reported": [
+        "indoor temperature",
+        "indoor relative humidity",
+        "outdoor temperature",
+        "roof wind speed",
+        "window state for 20 windows"
+      ],
+      "format": "ZIP of CSV files",
+      "published_size": "Mendeley V2 page shows Download All archive as 8.43 MB; individual files total about 88.2 MB uncompressed",
+      "sha256": null,
+      "last_failure": {
+        "at_utc": "2026-12-06T12:58:11+00:00",
+        "url": "https://data.mendeley.com/public-api/zip/jvg8dmm3xp/download/2",
+        "reason": "Browser download route returned Service Unavailable; direct public-file route returned HTTP 502 Bad Gateway. No file saved."
+      }
+    },
+    {
+      "id": "iob_testhouse_ventilation_v2",
+      "name": "IOB_TestHouse_Ventilation_WindowOpenings_MetabolicCO2, Version 2",
+      "original_source": "Mendeley Data",
+      "original_url": "https://data.mendeley.com/datasets/7bv6wyvzjg/2",
+      "download_url": "https://data.mendeley.com/public-api/zip/7bv6wyvzjg/download/2",
+      "raw_filename": "IOB_TestHouse_Ventilation_WindowOpenings_MetabolicCO2_v2.zip",
+      "doi": "10.17632/7bv6wyvzjg.2",
+      "license": "CC BY 4.0",
+      "category": "natural_ventilation",
+      "status": "acquired_verified",
+      "local_files": [
+        {
+          "path": "research/datasets/raw/natural_ventilation/iob_testhouse_ventilation_v2/IOB_TestHouse_Ventilation_WindowOpenings_MetabolicCO2_v2.zip",
+          "format": "ZIP",
+          "size_bytes": 35698248,
+          "sha256": "5b2427e58f207dcb26eab61f4befd573bd360dd520d6a59fc368f17cb5fbedd0",
+          "verified": true,
+          "role": "primary"
+        }
+      ],
+      "variables_reported": [
+        "weather",
+        "indoor metabolic CO2",
+        "temperature",
+        "relative humidity",
+        "air velocity",
+        "window/occupancy schedules"
+      ],
+      "format": "ZIP containing preprocessed CSV and experiment-description DOCX",
+      "published_size": "35,698,248 bytes downloaded",
+      "sha256": "5b2427e58f207dcb26eab61f4befd573bd360dd520d6a59fc368f17cb5fbedd0",
+      "size_bytes": 35698248,
+      "acquired_at_utc": "2026-12-06T13:27:52+00:00",
+      "extracted": {
+        "path": "research/datasets/interim/iob_testhouse_ventilation_v2",
+        "created": true,
+        "note": "archive extracted and CRC-verified"
+      }
+    },
+    {
+      "id": "annex81_six_buildings_v3",
+      "name": "Sub-hourly measurement datasets from 6 real buildings: Energy use and indoor climate, Version 3",
+      "original_source": "Mendeley Data / IEA EBC Annex 81",
+      "original_url": "https://data.mendeley.com/datasets/xztfbtsgys/3",
+      "download_url": "https://data.mendeley.com/public-api/zip/xztfbtsgys/download/3",
+      "raw_filename": "annex81_six_buildings_v3.zip",
+      "doi": "10.17632/xztfbtsgys.3",
+      "license": "CC BY 4.0",
+      "category": "building_thermal_performance",
+      "status": "acquired_verified",
+      "local_files": [
+        {
+          "path": "research/datasets/raw/building_thermal_performance/annex81_six_buildings_v3/annex81_six_buildings_v3.zip",
+          "format": "ZIP",
+          "size_bytes": 9583716,
+          "sha256": "5e7652e23e33220f3211e959942e336b71078095a0aef9457917efe50dba316b",
+          "verified": true,
+          "role": "primary"
+        }
+      ],
+      "variables_reported": [
+        "indoor climate",
+        "energy use",
+        "building-specific experimental inputs"
+      ],
+      "format": "ZIP containing a nested ZIP of 17 heterogeneous CSV files",
+      "published_size": "9,583,716 bytes downloaded",
+      "sha256": "5e7652e23e33220f3211e959942e336b71078095a0aef9457917efe50dba316b",
+      "size_bytes": 9583716,
+      "acquired_at_utc": "2026-12-06T13:28:10+00:00",
+      "extracted": {
+        "path": "research/datasets/interim/annex81_six_buildings_v3",
+        "created": true,
+        "note": "archive extracted and CRC-verified"
+      }
+    },
+    {
+      "id": "twin_houses_annex58_exp1",
+      "name": "Twin Houses Empirical Dataset: Experiment 1",
+      "original_source": "University of Strathclyde",
+      "original_url": "https://pureportal.strath.ac.uk/en/datasets/twin-houses-empirical-dataset-experiment-1/",
+      "download_url": "https://pureportal.strath.ac.uk/files/43362533/Supplementary_files.zip",
+      "doi": "10.15129/8a86bbbb-7be8-4a87-be76-0372985ea228",
+      "license": "CC BY 4.0",
+      "category": "building_thermal_performance",
+      "status": "failed_or_pending",
+      "local_files": [],
+      "variables_reported": [
+        "building response",
+        "weather boundary conditions",
+        "internal gains and thermal response; exact columns in specification"
+      ],
+      "format": "ZIP of experiment files",
+      "published_size": "85.1 MB",
+      "sha256": null,
+      "last_failure": {
+        "at_utc": "2026-12-06T12:47:37+00:00",
+        "url": "https://pureportal.strath.ac.uk/files/43362533/Supplementary_files.zip",
+        "reason": "HTTP Error 403: Forbidden"
+      }
+    },
+    {
+      "id": "zenodo_dsf_5808012_dynamic",
+      "name": "Double-skin façade thermal/fluid dataset, dynamic profile and guide",
+      "original_source": "Zenodo",
+      "original_url": "https://zenodo.org/records/5808012",
+      "download_url": "https://zenodo.org/records/5808012/files/Dynamic_profile_measurements.csv?download=1",
+      "doi": "10.5281/zenodo.5808012",
+      "license": "CC BY 4.0",
+      "category": "building_thermal_performance",
+      "status": "failed_or_pending",
+      "local_files": [],
+      "variables_reported": [
+        "dynamic façade temperature/fluid measurements; exact headers in Guide.pdf"
+      ],
+      "format": "CSV",
+      "published_size": "4.3 MB",
+      "sha256": null,
+      "last_failure": {
+        "at_utc": "2026-12-06T12:48:37+00:00",
+        "url": "https://zenodo.org/records/5808012/files/Dynamic_profile_measurements.csv?download=1",
+        "reason": "HTTP Error 504: Gateway Time-out"
+      }
+    },
+    {
+      "id": "zenodo_dsf_6187723_complete",
+      "name": "Naturally ventilated double-skin façade controlled summer-condition dataset",
+      "original_source": "Zenodo",
+      "original_url": "https://zenodo.org/records/6187723",
+      "download_url": "https://zenodo.org/records/6187723/files/Complete_data.csv?download=1",
+      "doi": "10.5281/zenodo.6187723",
+      "license": "CC BY 4.0",
+      "category": "natural_ventilation",
+      "status": "acquired_verified",
+      "local_files": [
+        {
+          "path": "research/datasets/raw/natural_ventilation/zenodo_dsf_6187723_complete/Complete_data.csv",
+          "format": "CSV",
+          "size_bytes": 24975,
+          "sha256": "1d99bb4475c55b49f2f623b196b77f8f644febfa4b14a51c8cc9ac346d49bfc7",
+          "verified": true,
+          "role": "primary"
+        },
+        {
+          "path": "research/datasets/raw/natural_ventilation/zenodo_dsf_6187723_complete/Complete_data.xlsx",
+          "format": "XLSX",
+          "size_bytes": 67799,
+          "sha256": "c60f4a59597333cae246d9ff7f4d3a5288a899baa2772494fb506f49e3d023c2",
+          "verified": true,
+          "role": "supporting"
+        },
+        {
+          "path": "research/datasets/raw/natural_ventilation/zenodo_dsf_6187723_complete/Guide.pdf",
+          "format": "PDF",
+          "size_bytes": 523011,
+          "sha256": "3f59899c35d01fc896c66720562f075af3a88e1337aa43ad17c8d1fbb02cce71",
+          "verified": true,
+          "role": "documentation"
+        },
+        {
+          "path": "research/datasets/raw/natural_ventilation/zenodo_dsf_6187723_complete/Guide.xlsx",
+          "format": "XLSX",
+          "size_bytes": 1613936,
+          "sha256": "584f6df282c044ccec79f054cae8943cd2467fe80e7f1c005bf20dca25758ee6",
+          "verified": true,
+          "role": "documentation"
+        }
+      ],
+      "variables_reported": [
+        "49 steady-state runs",
+        "solar irradiance",
+        "chamber temperature",
+        "opening size",
+        "blind angle",
+        "measured façade response"
+      ],
+      "format": "CSV",
+      "published_size": "2.2 MB total across CSV, XLSX and two experiment guides",
+      "supporting_files": [
+        {
+          "filename": "Complete_data.xlsx",
+          "url": "https://zenodo.org/records/6187723/files/Complete_data.xlsx?download=1",
+          "role": "supporting",
+          "published_size": "67.8 kB"
+        },
+        {
+          "filename": "Guide.pdf",
+          "url": "https://zenodo.org/records/6187723/files/Guide.pdf?download=1",
+          "role": "documentation",
+          "published_size": "523.0 kB"
+        },
+        {
+          "filename": "Guide.xlsx",
+          "url": "https://zenodo.org/records/6187723/files/Guide.xlsx?download=1",
+          "role": "documentation",
+          "published_size": "1.6 MB"
+        }
+      ],
+      "sha256": "1d99bb4475c55b49f2f623b196b77f8f644febfa4b14a51c8cc9ac346d49bfc7",
+      "acquired_at_utc": "2026-12-06T13:16:12+00:00",
+      "size_bytes": 24975
+    }
+  ]
+}
