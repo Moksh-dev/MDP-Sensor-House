@@ -19,9 +19,15 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/dashboard/`. Serving from the workspace root keeps the dashboard's links to the research catalogue and review documents available. No package install or network connection is required. The dashboard also works when its `dashboard/index.html` is opened directly in a current browser.
 
+## Explore the apartment
+
+Select a room label or a probe in **Digital twin**. The initial 24-hour example opens at 14:00. Play, pause, reset or drag the clock to inspect another time. In **Airflow**, room labels report flow through the vent only. The inspector includes background infiltration in total flow. The **Temperature** view colours each floor by simulated room air temperature.
+
+Open **Simulation lab** to edit the selected scenario or the shared weather. **Display in** assigns a scenario to a space. Use **Lab only** to compare additional scenarios without placing them on the drawing. Charts show calculated trajectories for the full period. Inspect samples with the arrow keys and press Enter to set the clock.
+
 ## Digital twin and sensor connection
 
-The floor plan's lights, fans, TV, refrigerator, and extractor are browser-only simulation controls. Estimated watts are nominal example loads, and session kWh is calculated from their ON duration. They do not control physical appliances.
+The cutaway's lights, fans, TV, refrigerator, and extractor are browser-only simulation controls. Estimated watts are nominal example loads, and session kWh is calculated from their ON duration. They do not control physical appliances.
 
 The ESP32 adapter is disabled until a real endpoint is set in [`dashboard/sensor-config.js`](dashboard/sensor-config.js). It expects the existing `gas_level` and/or `motion` JSON fields. MQ-2 values are shown raw because the workspace does not include calibration or units. The documented wiring reference is ESP32 DevKit C V4, MQ-2 AOUT GPIO34, and MPU6050 SDA GPIO21 / SCL GPIO22.
 

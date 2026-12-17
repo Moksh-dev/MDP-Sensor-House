@@ -1,7 +1,7 @@
 (function startDashboard() {
   'use strict';
 
-  const COLORS = ['#568497', '#b79a68', '#72a094', '#c17d6e', '#847cac', '#8d9c69'];
+  const COLORS = ['#557789', '#ae5d39', '#606d43', '#8c5a66', '#936e26', '#356f68'];
   const PRESETS = {
     reference: { label: 'NIST reference concrete', density: 2200, conductivity: 1.75, specificHeat: 1000 },
     lightweight: { label: 'Lower-mass scenario', density: 1600, conductivity: 0.70, specificHeat: 840 },
@@ -73,7 +73,7 @@
   let playback = null;
   let activeRoomId = 'room-b';
   let savedScenarios = [];
-  let resultsAreCurrent = false;
+
 
   function makeRoom(id, name, config) { return { id, name, ...config }; }
   const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -87,36 +87,18 @@
   const currentPoint = result => result?.points[Math.min(cursor, result.points.length - 1)] || null;
   const timeLabel = hour => `${String(Math.floor(hour)).padStart(2, '0')}:${String(Math.round((hour % 1) * 60)).padStart(2, '0')}`;
 
-  function datasetCard(item, index) {
-    return `<article class="dataset-card" data-groups="${item.group}" style="animation-delay:${index * 35}ms">
-      <div class="dataset-card-top"><div><span class="dataset-source">${htmlEscape(item.source)}</span><h3 class="dataset-name">${htmlEscape(item.name)}</h3></div><span class="dataset-status ${item.statusClass}">${htmlEscape(item.status)}</span></div>
-      <div class="dataset-stats">${item.stats.map(stat => `<span class="dataset-stat">${htmlEscape(stat)}</span>`).join('')}</div>
-      <p class="dataset-description"><b>Why it matters:</b> ${htmlEscape(item.description)}</p>
-      <p class="dataset-description"><b>Limit:</b> ${htmlEscape(item.limitation)}</p>
-      <div class="dataset-card-bottom"><a class="dataset-role" href="${item.href}" target="_blank" rel="noreferrer">${htmlEscape(item.contribution)} ↗</a><span class="dataset-tier">${htmlEscape(item.tier)}</span></div>
-    </article>`;
-  }
-
-  function renderDatasets(filter = 'all') {
-    const grid = $('#datasetGrid');
-    grid.innerHTML = DATASETS.map(datasetCard).join('');
-    $$('.dataset-card', grid).forEach(card => {
-      const groups = card.dataset.groups.split(',');
-      card.hidden = filter !== 'all' && !groups.includes(filter);
-    });
-  }
 
   function miniField(label, unit, prop, value, min, max, step) {
-    return `<label class="mini-field"><span>${label}<em>${unit}</em></span><input type="number" data-prop="${prop}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${label}, ${unit}"></label>`;
+    return `<label class="mini-field"><span>${label}<em>${unit}</em></span><input type="number" required data-prop="${prop}" value="${value}" min="${min}" max="${max}" step="${step}" aria-label="${label}, ${unit}"></label>`;
   }
 
   function renderRoomCards() {
     const root = $('#roomConfigList');
-    root.innerHTML = rooms.map((room, index) => {
+    root.innerHTML = [activeRoom()].map(room => { const index = rooms.indexOf(room);
       const preset = room.preset || 'custom';
       const color = COLORS[index % COLORS.length];
       return `<article class="room-config-card" data-room-id="${room.id}" style="--room-color:${color}">
-        <div class="room-config-head"><input class="room-name-field" data-prop="name" type="text" maxlength="28" value="${htmlEscape(room.name)}" aria-label="Room name">
+        <div class="room-config-head"><input class="room-name-field" data-prop="name" type="text" maxlength="50" value="${htmlEscape(room.name)}" aria-label="Room name">
           <select class="room-preset" data-preset aria-label="${htmlEscape(room.name)} material preset">
             <option value="reference" ${preset === 'reference' ? 'selected' : ''}>NIST reference</option>
             <option value="lightweight" ${preset === 'lightweight' ? 'selected' : ''}>Lower mass</option>
@@ -127,10 +109,15 @@
         <h4>Room geometry</h4><div class="room-fields">${miniField('Length','m','length',room.length,2,12,0.1)}${miniField('Width','m','width',room.width,2,12,0.1)}${miniField('Height','m','height',room.height,2,5,0.1)}</div>
         <h4>Envelope · editable material scenario</h4><div class="room-fields">${miniField('Wall thickness','m','wallThickness',room.wallThickness,0.05,0.6,0.01)}${miniField('Density','kg/m³','density',room.density,300,3000,10)}${miniField('Conductivity','W/m·K','conductivity',room.conductivity,0.1,3.5,0.05)}${miniField('Specific heat','J/kg·K','specificHeat',room.specificHeat,300,1600,10)}${miniField('Start air temp','°C','initialTemp',room.initialTemp,10,45,0.1)}</div>
         <h4>Ventilation and gains</h4><div class="room-fields">${miniField('Opening','%','openingPct',room.openingPct,0,100,1)}${miniField('Free area at 100%','m²','openingArea',room.openingArea,0.01,0.8,0.01)}${miniField('Internal gains','W','internalGains',room.internalGains,0,2000,10)}${miniField('Solar aperture','m²','solarAperture',room.solarAperture,0,8,0.1)}</div>
-        <div class="room-config-foot"><span>Shared weather · independent response</span><strong>Room ${String.fromCharCode(65 + index)}</strong>${rooms.length > 1 ? `<button class="remove-room" data-remove="${room.id}">Remove</button>` : ''}</div>
+        <div class="room-config-foot"><span>Shared weather · independent response</span><label>Display in <select id="placement"></select></label>${rooms.length > 1 ? `<button type="button" class="remove-room link" data-remove="${room.id}">Remove</button>` : ''}</div>
       </article>`;
     }).join('');
     renderActiveRoomSelect();
+    const where = $('#placement');
+    where.add(new Option('Lab only',''));
+    for (const [key,name] of Object.entries(spaces)) if (key !== 'hall') where.add(new Option(name,key));
+    where.value = zoneOf(activeRoomId);
+    $('#addRoom').disabled = rooms.length >= 6;
   }
 
   function renderActiveRoomSelect() {
@@ -153,236 +140,21 @@
     return input && Number.isFinite(Number(input.value)) ? Number(input.value) : fallback;
   }
 
+  // Presentation guard only. Even if all solar and internal gains heated
+  // the air with no losses, the temperature could not exceed this bound.
+  function diverged(result, room) {
+    const hottest = Math.max(room.initialTemp, weather.meanTemp + weather.dailySwing);
+    const energy = (room.internalGains + weather.solarPeak * room.solarAperture * .5) * durationHours * 3600;
+    const ceiling = hottest + energy / result.parameters.airCapacity;
+    return result.points.some(pt => [pt.airTemp, pt.massTemp].some(t =>
+      !Number.isFinite(t) || t <= -273.15 || t > ceiling + 1e-6));
+  }
+
   function calculate() {
     readWeather();
     return MDPSimulation.simulateScenario(rooms.map(room => ({ ...room })), { ...weather }, durationHours);
   }
 
-  function clearPlayback() {
-    if (playback) window.clearInterval(playback);
-    playback = null;
-    $('#pauseSimulation').disabled = true;
-  }
-
-  function setRunStatus(message) {
-    $('#runStatus').textContent = message;
-  }
-
-  function markDirty() {
-    resultsAreCurrent = false;
-    $('#saveScenario').disabled = true;
-    setRunStatus('Inputs changed · rerun to update the simulation.');
-    $('#metric-temp-note').textContent = 'Previous run · inputs changed';
-  }
-
-  function startRun() {
-    clearPlayback();
-    results = calculate();
-    cursor = 0;
-    resultsAreCurrent = true;
-    $('#saveScenario').disabled = true;
-    setRunStatus('Simulation running · deterministic shared-weather scenario.');
-    $('#pauseSimulation').disabled = false;
-    renderAll();
-    playback = window.setInterval(() => {
-      cursor = Math.min(maxCursor(), cursor + Math.max(2, Math.ceil(maxCursor() / 72)));
-      renderAll();
-      if (cursor >= maxCursor()) finishRun();
-    }, 70);
-  }
-
-  function finishRun() {
-    clearPlayback();
-    cursor = maxCursor();
-    $('#saveScenario').disabled = false;
-    setRunStatus('Simulation complete · identical inputs produce identical curves.');
-    renderAll();
-  }
-
-  function pauseRun() {
-    if (!playback) return;
-    clearPlayback();
-    setRunStatus(`Paused at ${timeLabel(currentPoint(activeResult())?.hour || 0)} · select Run to calculate again.`);
-  }
-
-  function resetRun() {
-    clearPlayback();
-    results = calculate();
-    cursor = 0;
-    resultsAreCurrent = true;
-    $('#saveScenario').disabled = true;
-    setRunStatus('Reset to initial conditions · press Run to play the scenario.');
-    renderAll();
-  }
-
-  function createSvg(parent) {
-    const svg = parent;
-    svg.setAttribute('viewBox', '0 0 720 260');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.replaceChildren();
-    return svg;
-  }
-
-  function svgNode(tag, attrs = {}, text = '') {
-    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, String(value)));
-    if (text) element.textContent = text;
-    return element;
-  }
-
-  function drawChart(svg, series, options = {}) {
-    createSvg(svg);
-    const width = 720, height = 260;
-    const margin = { left: 48, right: 15, top: 16, bottom: 31 };
-    const plotWidth = width - margin.left - margin.right;
-    const plotHeight = height - margin.top - margin.bottom;
-    const pointsBySeries = series.map(item => item.points || []);
-    const all = pointsBySeries.flat();
-    if (!all.length || !all.some(point => Number.isFinite(point[options.key || 'airTemp']))) {
-      svg.append(svgNode('text', { x: width / 2, y: height / 2, class: 'chart-empty' }, 'Run the simulation to see room response'));
-      return;
-    }
-    const key = options.key || 'airTemp';
-    const values = all.map(point => point[key]).filter(Number.isFinite);
-    let low = options.fixedMin ?? Math.min(...values);
-    let high = options.fixedMax ?? Math.max(...values);
-    if (high - low < 0.8) { low -= 0.4; high += 0.4; }
-    const pad = options.noPad ? 0 : (high - low) * 0.13;
-    low -= pad; high += pad;
-    const maxHour = options.duration || Math.max(1, ...all.map(point => point.hour || 0));
-    const y = value => margin.top + (high - value) / (high - low) * plotHeight;
-    const x = hour => margin.left + Math.max(0, Math.min(1, hour / maxHour)) * plotWidth;
-    for (let i = 0; i <= 4; i += 1) {
-      const value = low + (high - low) * i / 4;
-      const yy = y(value);
-      svg.append(svgNode('line', { x1: margin.left, y1: yy, x2: width - margin.right, y2: yy, class: 'grid-line' }));
-      svg.append(svgNode('text', { x: margin.left - 8, y: yy + 3, class: 'axis-label y-label' }, options.key === 'ach' ? fmt(value, 1) : fmt(value, 1)));
-    }
-    [0, maxHour / 2, maxHour].forEach(hour => {
-      const xx = x(hour);
-      svg.append(svgNode('line', { x1: xx, y1: margin.top, x2: xx, y2: height - margin.bottom, class: 'grid-line' }));
-      svg.append(svgNode('text', { x: xx, y: height - 8, class: 'axis-label', 'text-anchor': hour === 0 ? 'start' : hour === maxHour ? 'end' : 'middle' }, `${fmt(hour, 0)} h`));
-    });
-    series.forEach((item, seriesIndex) => {
-      const visible = item.points || [];
-      const path = visible.map((point, index) => `${index ? 'L' : 'M'}${x(point.hour).toFixed(2)},${y(point[key]).toFixed(2)}`).join(' ');
-      if (!path) return;
-      const line = svgNode('path', { d: path, class: `chart-line${item.thin ? ' thin' : ''}`, stroke: item.color || COLORS[seriesIndex % COLORS.length] });
-      if (item.dash) line.setAttribute('stroke-dasharray', '5 5');
-      svg.append(line);
-    });
-  }
-
-  function visiblePoints(result) {
-    return result ? result.points.slice(0, Math.max(1, cursor + 1)) : [];
-  }
-
-  function renderLegend(element, items) {
-    element.innerHTML = items.map((item, index) => `<span><i style="background:${item.color || COLORS[index % COLORS.length]}"></i>${htmlEscape(item.label)}</span>`).join('');
-  }
-
-  function renderCharts() {
-    const out = results[0]?.points || [];
-    const shownOut = out.slice(0, Math.max(1, cursor + 1));
-    const selected = activeResult();
-    const selectedPoints = visiblePoints(selected);
-    const outdoorSeries = { label: 'Outdoor', points: shownOut.map(point => ({ ...point, airTemp: point.outdoorTemp })), color: '#a8b7bb', dash: true };
-    drawChart($('#overviewChart'), [
-      { label: 'Room air', points: selectedPoints, color: COLORS[Math.max(0, results.findIndex(r => r.roomId === selected?.roomId)) % COLORS.length] },
-      outdoorSeries
-    ], { key: 'airTemp', duration: durationHours });
-    $('#overview-chart-note').textContent = results.length ? 'Simulated output · shared weather' : 'Run the model to update this curve';
-
-    const monitorSeries = [
-      { label: 'Room air', points: selectedPoints, color: COLORS[Math.max(0, results.findIndex(r => r.roomId === selected?.roomId)) % COLORS.length] },
-      { label: 'Wall mass', points: selectedPoints.map(point => ({ ...point, airTemp: point.massTemp })), color: '#b79a68' },
-      outdoorSeries
-    ];
-    drawChart($('#monitorChart'), monitorSeries, { key: 'airTemp', duration: durationHours });
-
-    const roomSeries = results.map((result, index) => ({ label: result.roomName, points: visiblePoints(result), color: COLORS[index % COLORS.length] }));
-    drawChart($('#temperatureChart'), [...roomSeries, outdoorSeries], { key: 'airTemp', duration: durationHours });
-    renderLegend($('#temperatureLegend'), [...roomSeries, { label: 'Outdoor', color: '#a8b7bb' }]);
-    const achSeries = results.map((result, index) => ({ label: result.roomName, points: visiblePoints(result), color: COLORS[index % COLORS.length] }));
-    drawChart($('#achChart'), achSeries, { key: 'ach', duration: durationHours, fixedMin: 0, noPad: true });
-    renderLegend($('#achLegend'), achSeries);
-  }
-
-  function renderDiagram(room, point) {
-    const opening = fmt(room.openingPct, 0);
-    const temp = fmt(point?.airTemp ?? room.initialTemp, 1);
-    const wall = fmt(point?.massTemp ?? room.initialTemp, 1);
-    const openingHeight = 17 + clamp(Number(room.openingPct), 0, 100) * 0.28;
-    const arrows = room.openingPct > 0 ? '<path d="M358 113h66" class="diagram-flow"/><path d="m419 107 9 6-9 6" class="diagram-arrow"/><path d="M427 143h-69" class="diagram-flow"/><path d="m366 137-9 6 9 6" class="diagram-arrow"/>' : '';
-    $('#roomDiagram').innerHTML = `<svg viewBox="0 0 560 252" role="img" aria-label="Conceptual simulated room with air and wall thermal nodes">
-      <text x="24" y="24" class="diagram-label">CONCEPTUAL MODEL · ${htmlEscape(room.name.toUpperCase())}</text>
-      <rect x="100" y="57" width="285" height="151" rx="4" class="diagram-room"/>
-      <rect x="92" y="54" width="12" height="158" rx="2" class="diagram-wall"/><rect x="100" y="204" width="293" height="10" rx="2" class="diagram-wall"/>
-      <rect x="377" y="112" width="14" height="${openingHeight}" rx="2" class="diagram-vent"/>
-      ${arrows}
-      <circle cx="228" cy="126" r="26" class="diagram-node"/><text x="228" y="123" text-anchor="middle" class="diagram-value">${temp}°</text><text x="228" y="138" text-anchor="middle" class="diagram-label">AIR</text>
-      <rect x="116" y="85" width="70" height="36" rx="8" class="diagram-node"/><text x="151" y="101" text-anchor="middle" class="diagram-value">${wall}°</text><text x="151" y="113" text-anchor="middle" class="diagram-label">WALL MASS</text>
-      <text x="409" y="99" class="diagram-label">OPENING</text><text x="409" y="111" class="diagram-value">${opening}%</text>
-      <text x="25" y="236" class="diagram-label">Air node</text><circle cx="16" cy="233" r="4" class="diagram-node"/><text x="130" y="236" class="diagram-label">Envelope mass node</text><rect x="118" y="228" width="7" height="10" rx="2" class="diagram-node"/>
-      <text x="399" y="236" class="diagram-label">No room-temperature field</text>
-    </svg>`;
-  }
-
-  function renderMonitor() {
-    const room = activeRoom();
-    const result = activeResult();
-    const point = currentPoint(result);
-    if (!room || !result) return;
-    const weatherPoint = MDPSimulation.weatherAt(point?.hour || 0, weather);
-    $('#monitor-room-title').textContent = room.name;
-    $('#monitor-temp').textContent = `${fmt(point?.airTemp ?? room.initialTemp)}°C`;
-    $('#monitor-rh').textContent = `${fmt(numInput('weatherRH', 55), 0)}%`;
-    $('#monitor-outdoor').textContent = `${fmt(point?.outdoorTemp ?? weatherPoint.outdoorTemp)}°C`;
-    $('#monitor-wind').textContent = `${fmt(weather.windSpeed)} m/s · shared assumed weather`;
-    $('#monitor-opening').textContent = `${fmt(room.openingPct, 0)}% · simulated input`;
-    $('#monitor-flow').textContent = `${fmt(point?.airflowM3s * 1000, 1)} L/s · estimated`;
-    $('#monitor-wall').textContent = `${fmt(point?.massTemp ?? room.initialTemp)}°C · simulated`;
-    $('#metric-temp').textContent = fmt(point?.airTemp ?? room.initialTemp);
-    $('#metric-rh').textContent = fmt(numInput('weatherRH', 55), 0);
-    $('#metric-outdoor').textContent = fmt(point?.outdoorTemp ?? weatherPoint.outdoorTemp);
-    $('#metric-ach').textContent = fmt(point?.ach ?? 0, 2);
-    $('#metric-temp-note').textContent = resultsAreCurrent ? `Simulated ${timeLabel(point?.hour || 0)} · ${room.name}` : 'Previous run · inputs changed';
-    $('#metric-weather-note').textContent = resultsAreCurrent ? `${fmt(weather.windSpeed)} m/s wind · shared scenario` : 'Previous run · weather edited';
-    $('#metric-vent-note').textContent = `${fmt(room.openingPct, 0)}% opening · estimated flow`;
-    $('#monitor-progress').textContent = `${timeLabel(point?.hour || 0)} / ${durationHours} h`;
-    renderDiagram(room, point);
-    const progress = maxCursor() ? cursor / maxCursor() * 100 : 0;
-    $('#simProgress').style.width = `${progress}%`;
-    $('#simClock').textContent = timeLabel(point?.hour || 0);
-    $('#simDurationLabel').textContent = `${durationHours} h`;
-  }
-
-  function renderScenarios() {
-    const root = $('#scenarioCompare');
-    const currentComplete = resultsAreCurrent && cursor >= maxCursor() && results.length;
-    const groups = [...savedScenarios];
-    if (currentComplete) {
-      groups.push({ name: 'Current run', rooms: results.map(result => ({ name: result.roomName, temp: result.points.at(-1).airTemp, color: COLORS[results.indexOf(result) % COLORS.length] })) });
-    }
-    if (!groups.length) {
-      root.innerHTML = '<p class="empty-state">Complete a run, then save it to compare end temperatures.</p>';
-      return;
-    }
-    const minTemp = Math.min(...groups.flatMap(group => group.rooms.map(room => room.temp)));
-    const maxTemp = Math.max(...groups.flatMap(group => group.rooms.map(room => room.temp)));
-    const span = Math.max(1, maxTemp - minTemp);
-    root.innerHTML = groups.map(group => `<div class="scenario-block"><div class="scenario-title">${htmlEscape(group.name)}</div>${group.rooms.map((room, index) => {
-      const width = clamp(20 + (room.temp - minTemp) / span * 80, 10, 100);
-      const color = room.color || COLORS[index % COLORS.length];
-      return `<div class="compare-row"><span class="compare-room">${htmlEscape(room.name)}</span><div class="compare-bar"><i style="width:${width}%;background:${color}"></i></div><span class="compare-value">${fmt(room.temp)}°C</span></div>`;
-    }).join('')}</div>`).join('');
-  }
-
-  function renderAll() {
-    renderMonitor();
-    renderCharts();
-    renderScenarios();
-  }
 
   function roomInputChanged(event) {
     const card = event.target.closest('.room-config-card');
@@ -402,8 +174,7 @@
       const preset = card.querySelector('[data-preset]');
       if (preset) preset.value = room.preset || 'custom';
     }
-    markDirty();
-    renderMonitor();
+    recalculate();
   }
 
   function applyPreset(event) {
@@ -421,38 +192,38 @@
       card.querySelector('[data-prop="conductivity"]').value = room.conductivity;
       card.querySelector('[data-prop="specificHeat"]').value = room.specificHeat;
     }
-    markDirty();
+    recalculate();
   }
 
   function addRoom() {
     if (rooms.length >= 6) return;
     const roomNum = nextRoomNumber++;
-    const newRoom = makeRoom(`room-${roomNum}`, `Room ${String.fromCharCode(64 + roomNum)} · custom`, {
+    const newRoom = makeRoom(`room-${roomNum}`, `Room ${roomNum} · custom`, {
       length: 4, width: 3, height: 2.7, wallThickness: 0.2, density: 2200, conductivity: 1.75, specificHeat: 1000,
       initialTemp: 28, openingPct: 35, openingArea: 0.12, internalGains: 130, solarAperture: 1.1, preset: 'reference'
     });
     rooms.push(newRoom);
+    const vacant = Object.keys(bindings).find(key => !bindings[key]);
+    if (vacant) bindings[vacant] = newRoom.id;
     activeRoomId = newRoom.id;
+    zone = zoneOf(activeRoomId);
     renderRoomCards();
-    markDirty();
-    results = calculate();
-    cursor = 0;
-    renderMonitor();
+    recalculate();
   }
 
   function removeRoom(id) {
     if (rooms.length <= 1) return;
+    if (zoneOf(id)) bindings[zoneOf(id)] = null;
     rooms = rooms.filter(room => room.id !== id);
     if (!rooms.some(room => room.id === activeRoomId)) activeRoomId = rooms[0].id;
+    zone = zoneOf(activeRoomId);
     renderRoomCards();
-    markDirty();
-    results = calculate();
-    cursor = 0;
-    renderAll();
+    recalculate();
   }
 
+
   function saveScenario() {
-    if (!resultsAreCurrent || cursor < maxCursor() || !results.length) return;
+    if (!completed || !results.length || results.some(r=>r.invalid)) return;
     const label = $('#scenarioName').value.trim() || `Scenario ${savedScenarios.length + 1}`;
     savedScenarios.push({
       name: label,
@@ -465,7 +236,7 @@
   function calculateSensitivity() {
     const room = activeRoom();
     if (!room) return;
-    readWeather();
+
     const variants = [
       { label: 'Conductivity +20%', change: target => { target.conductivity *= 1.2; } },
       { label: 'Wall thickness +20%', change: target => { target.wallThickness *= 1.2; } },
@@ -474,7 +245,7 @@
       { label: 'Wall thickness −20%', change: target => { target.wallThickness *= 0.8; } },
       { label: 'Opening area −20%', change: target => { target.openingArea *= 0.8; } }
     ];
-    const base = resultsAreCurrent && results.length ? results : calculate();
+    const base = results;
     const baseResult = base.find(item => item.roomId === room.id);
     const baseTemp = baseResult?.points.at(-1).airTemp ?? room.initialTemp;
     const values = variants.map(variant => {
@@ -484,81 +255,444 @@
         return copy;
       });
       const result = MDPSimulation.simulateScenario(changed, weather, durationHours).find(item => item.roomId === room.id);
+      if (diverged(result,changed.find(r=>r.id===room.id))) return {label:variant.label,difference:null};
       const temp = result.points.at(-1).airTemp;
       return { label: variant.label, temp, difference: temp - baseTemp };
     });
     const maxDiff = Math.max(0.2, ...values.map(item => Math.abs(item.difference)));
-    $('#sensitivityResults').innerHTML = values.map(item => `<div class="sensitivity-row"><span>${htmlEscape(item.label)}</span><div class="sensitivity-track"><i style="width:${Math.max(5, Math.abs(item.difference) / maxDiff * 100)}%;background:${item.difference > 0 ? '#c78b70' : '#77a397'}"></i></div><b>${item.difference > 0 ? '+' : ''}${fmt(item.difference)}°C</b></div>`).join('');
+    $('#sensitivityResults').innerHTML = values.map(item => item.difference===null ? `<div class="sensitivity-row"><span>${item.label}</span>Unstable</div>` : `<div class="sensitivity-row"><span>${htmlEscape(item.label)}</span><div class="sensitivity-track"><i style="width:${Math.abs(item.difference) / maxDiff * 100}%;background:${item.difference > 0 ? '#b66d4c' : '#607e91'}"></i></div><b>${item.difference > 0 ? '+' : ''}${fmt(item.difference,3)}°C</b></div>`).join('');
   }
 
-  function bindEvents() {
-    $('#roomConfigList').addEventListener('change', roomInputChanged);
-    $('#roomConfigList').addEventListener('input', event => {
-      if (event.target.dataset.prop === 'name') roomInputChanged(event);
+
+  // Spatial bindings are presentation metadata. Scenario IDs, not names or
+  // indices, keep a room attached to its simulation through edits/removals.
+  const {spaces} = MDPArchitecture;
+  const bindings = {living:'room-b', kitchen:'room-c', bedroom:'room-a'};
+  const zoneOf = id => Object.keys(bindings).find(key => bindings[key] === id) || '';
+  let zone = 'living';
+  let layer = 'architecture';
+  let completed = true;
+  let inspecting = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const charts = {};
+  const nodes = {};
+  const write = (id, value) => {
+    const el = document.getElementById(id);
+    if (el.textContent !== String(value)) el.textContent = value;
+  };
+
+  function renderDatasets() {
+    $('#datasetGrid').innerHTML = DATASETS.map(item => `<details class="dataset-card" data-group="${item.group}">
+      <summary><span><small>${item.source}</small>${item.name}</span>
+      <span>${item.stats.join(' · ')}</span><span class="${item.statusClass}">${item.status}</span></summary>
+      <p>${item.description}</p><p>${item.limitation}</p>
+      <p>${item.tier} · <a href="${item.href}" target="_blank" rel="noreferrer">${item.contribution} ↗</a></p>
+      </details>`).join('');
+    $$('.filter-tab').forEach(tab => tab.onclick = () => {
+      $$('.filter-tab').forEach(item => item.setAttribute('aria-pressed',item===tab));
+      $$('.dataset-card').forEach(item => item.hidden = tab.dataset.filter!=='all' && tab.dataset.filter!==item.dataset.group);
     });
-    $('#roomConfigList').addEventListener('change', applyPreset);
-    $('#roomConfigList').addEventListener('click', event => {
-      const remove = event.target.closest('[data-remove]');
-      if (remove) removeRoom(remove.dataset.remove);
+  }
+
+  function plot() {
+    const selected = activeResult();
+    const series = (label, result, field, color, dash=false) => ({
+      label, data:result.points.map(p=>p[field]), color, dash
     });
-    $('#activeRoom').addEventListener('change', event => {
-      activeRoomId = event.target.value;
-      renderAll();
-    });
-    $('#addRoom').addEventListener('click', addRoom);
-    ['weatherMean', 'weatherSwing', 'weatherWind', 'weatherSolar', 'weatherRH', 'duration'].forEach(id => {
-      document.getElementById(id).addEventListener('change', () => {
-        readWeather();
-        markDirty();
-        renderMonitor();
-      });
-    });
-    $('#runSimulation').addEventListener('click', startRun);
-    $('#pauseSimulation').addEventListener('click', pauseRun);
-    $('#resetSimulation').addEventListener('click', resetRun);
-    $('#saveScenario').addEventListener('click', saveScenario);
-    $('#clearComparisons').addEventListener('click', () => { savedScenarios = []; renderScenarios(); });
-    $('#runSensitivity').addEventListener('click', calculateSensitivity);
-    $$('.filter-tab').forEach(button => button.addEventListener('click', () => {
-      $$('.filter-tab').forEach(tab => tab.classList.toggle('active', tab === button));
-      renderDatasets(button.dataset.filter);
-    }));
-    const sections = $$('main > section[id]');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) $$('[data-nav]').forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
-        });
-      }, { rootMargin: '-20% 0px -65% 0px' });
-      sections.forEach(section => observer.observe(section));
+    const air = series('Indoor',selected,'airTemp','#ad5d38');
+    const mass = series('Envelope',selected,'massTemp','#667146');
+    const outdoor = series('Outdoor',selected,'outdoorTemp','#52758d',true);
+    charts.overview.set(selected.invalid ? [] : [air,outdoor],cursor);
+    charts.monitor.set(selected.invalid ? [] : [air,mass,outdoor],cursor);
+    const set = field => results.flatMap((r,i)=>r.invalid ? [] : [series(r.roomName,r,field,COLORS[i])]);
+    charts.temperature.set([...set('airTemp'),outdoor],cursor);
+    charts.ach.set(set('ach'),cursor);
+  }
+
+  function renderScenarios() {
+    const groups = [...savedScenarios];
+    const canSave = completed && !results.some(r=>r.invalid);
+    if (canSave) groups.push({name:'Current run',rooms:results.map(r=>({name:r.roomName,temp:r.points.at(-1).airTemp}))});
+    $('#saveScenario').disabled = !canSave;
+    $('#clearComparisons').disabled = !savedScenarios.length;
+    $('#scenarioCompare').innerHTML = groups.map(g =>
+      `<h4>${htmlEscape(g.name)}</h4>${g.rooms.map((room,i)=>
+        `<div class="compare-row"><i style="background:${room.color||COLORS[i]}"></i>${htmlEscape(room.name)}<b>${fmt(room.temp,2)} °C</b></div>`).join('')}`
+    ).join('') || (results.some(r=>r.invalid) ? '<p>Resolve unstable rooms before saving.</p>' : '<p>Finish playback or move to the end of the period to save this run.</p>');
+  }
+
+  function appliances() {
+    const snapshot = window.MDPApartmentTwin?.getSnapshot();
+    if (!snapshot) return;
+    const devices = snapshot.appliances.filter(a=>a.room === spaces[zone]);
+    $('.devices').hidden = !devices.length;
+    $$('#appliance-controls button').forEach(el => el.hidden = el.dataset.location !== spaces[zone]);
+    write('roomLoad',devices.reduce((n,a)=>n+(a.on?a.watts:0),0)+' W');
+  }
+
+  const legend = {
+    architecture:'<span><i class="dot"></i>Simulated probe</span><span><i class="dash"></i>Illustrative airflow</span><span><i></i>Offline sensor</span>',
+    temperature:'<span>Room air · 24 °C<i class="scale"></i>36 °C</span>Simulated, uniform per room',
+    airflow:'<span><i class="dash"></i>Opening flow · L/s</span>Illustrative paths · no direction or CFD',
+    sensors:'<span><i class="dot"></i>Simulated air</span><span><i></i>Offline sensor</span><a href="#systems">ESP32 readings ↗</a>'
+  };
+
+  function setLayer(name) {
+    layer = name;
+    $('#stage').dataset.layer = layer;
+    $$('button[data-layer]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.layer===layer));
+    $('#layerLegend').innerHTML = legend[layer];
+    const sensor = MDPSensorAdapter.getSnapshot();
+    if (sensor.motion!=null) $('#layerLegend i:not(.dot,.dash,.scale)')?.parentElement.remove();
+    renderFrame();
+  }
+
+  function pulse(el) {
+    if (!motion.matches) el.querySelector('.echo').animate(
+      [{transform:'scale(.7)',opacity:1},{transform:'scale(1.9)',opacity:0}],{duration:660});
+  }
+
+  function renderProbe() {
+    const hall = zone==='hall';
+    const info = $('#probeInfo');
+    info.hidden = !hall && !inspecting && layer!=='sensors' && !!bindings[zone];
+    if (!zone) { info.hidden=true;return }
+    if (!hall && bindings[zone] && activeResult().invalid) { info.hidden=true;return }
+    if (info.hidden) return;
+    const sensor = MDPSensorAdapter.getSnapshot();
+    const point = currentPoint(activeResult());
+    const title = hall ? 'MPU6050 · Hall' : (spaces[zone]||'Lab')+' · air node';
+    const copy = hall ? ('Motion · '+(sensor.motion==null?'Unavailable':$('#sensor-panel-motion').textContent)+
+      '. The hall marker is schematic. The backend does not supply a physical location.') :
+      !bindings[zone] ? 'No thermal scenario assigned. Choose a room in the simulation lab to set its display location.' :
+      'Simulated at '+timeLabel(point.hour)+' · '+fmt(point.airTemp)+' °C. This point represents the whole room. The ESP32 supplies no temperature.';
+    const message = title+' '+copy;
+    if (info.textContent!==message) {
+      const b = document.createElement('b');
+      b.textContent=title;
+      info.replaceChildren(b,' '+copy);
     }
   }
 
-  function init() {
-    renderDatasets();
-    renderRoomCards();
-    bindEvents();
-    results = calculate();
-    cursor = maxCursor();
-    resultsAreCurrent = true;
-    setRunStatus('Example preview loaded · inputs are illustrative; no live feed.');
-    $('#saveScenario').disabled = false;
-    renderAll();
-    window.MDPDashboardAPI = Object.freeze({
-      getScenarioSnapshot() {
-        return {
-          source: 'deterministic_simulation_inputs',
-          results_current: resultsAreCurrent,
-          rooms: rooms.map(room => ({ ...room })),
-          weather: {
-            meanTemp: numInput('weatherMean', 31), dailySwing: numInput('weatherSwing', 4),
-            windSpeed: numInput('weatherWind', 2.5), solarPeak: numInput('weatherSolar', 450)
-          },
-          durationHours: Number($('#duration').value) || 24
-        };
+  function tint(value) {
+    const t=clamp((value-24)/6,0,2);
+    const a=t<1?[135,170,186]:[239,224,191], b=t<1?[239,224,191]:[197,117,78];
+    return 'rgb('+a.map((c,i)=>Math.round(c+(b[i]-c)*(t<1?t:t-1))).join(',')+')';
+  }
+  function renderScene() {
+    for (const [name,node] of Object.entries(nodes)) {
+      const selected = name===zone;
+      const result = results.find(r=>r.roomId===bindings[name]);
+      const point = result?.invalid ? null : currentPoint(result);
+      const hall = name==='hall';
+      const hasMotion = hall && MDPSensorAdapter.getSnapshot().motion!=null;
+      let label = hall ? (hasMotion?'Motion data':'Sensor offline') : result?.invalid ? 'Unstable' : 'Unassigned';
+      if (node.flow) {
+        const rate = (point?.openingFlowM3s||0)*1000;
+        const intensity = clamp(Math.sqrt(rate/100),0,1);
+        node.flow.style.setProperty('--strength',rate>0 ? .45+.5*intensity : 0);
+        node.flow.style.setProperty('--speed', (4.5-intensity*3).toFixed(2)+'s');
+        node.flow.classList.toggle('closed',rate===0);
+        node.sash.style.transform='scaleY('+(1-(currentPoint(result)?.ventPct||0)/100)+')';
+        node.heat.style.fill=point?tint(point.airTemp):'transparent';
       }
-    });
+      if (point) {
+        label=layer==='airflow' ? fmt(point.openingFlowM3s*1000)+' L/s' :
+          layer==='sensors'?'Air · '+fmt(point.airTemp)+' °C':fmt(point.airTemp)+' °C';
+      }
+      if(node.value.textContent!==label) node.value.textContent=label;
+      node.button.setAttribute('aria-pressed',selected);
+      node.probe.setAttribute('aria-label',spaces[name]+(hall?', motion sensor, ':', simulation probe, ')+label);
+      node.probe.classList.toggle('offline',hall?!hasMotion:!point);
+      for (const el of [node.floor,node.probe,node.leader]) el.classList.toggle('selected',selected);
+    }
+  }
+  let tween=0;
+  function animateTemperature(to) {
+    cancelAnimationFrame(tween);
+    const from=parseFloat($('#metric-temp').textContent);
+    if (motion.matches || playback || !Number.isFinite(from) || Math.abs(from-to)<.1) {
+      write('metric-temp',fmt(to));
+      return;
+    }
+    const start=performance.now();
+    const step=now=>{
+      const progress=clamp((now-start)/240,0,1);
+      write('metric-temp',fmt(from+(to-from)*(1-(1-progress)**3)));
+      if(progress<1)tween=requestAnimationFrame(step);
+    };
+    tween=requestAnimationFrame(step);
+  }
+  function renderFrame() {
+    const pt=currentPoint(activeResult());
+    const time=timeLabel(pt.hour);
+    write('simClock',time);
+    $('#time').value=cursor;
+    $('#time').setAttribute('aria-valuetext',time+' of '+durationHours+' hours');
+    $('#time').style.setProperty('--pct',cursor/maxCursor()*100+'%');
+    write('monitor-progress',time+' / '+durationHours+' h');
+    write('metric-outdoor',fmt(pt.outdoorTemp));
+    write('wind',fmt(weather.windSpeed)+' m/s');
+    $('#daylight').setAttribute('href',pt.solar>.01?'#sun':'#moon');
+    $('.sunlight').style.opacity=clamp(pt.solar/1100,0,.48);
+    if (activeResult().invalid) {
+      cancelAnimationFrame(tween);
+      for (const id of ['metric-temp','monitor-wall','monitor-flow','metric-ach','monitor-temp','mass','total','boundary']) write(id,'—');
+      write('monitor-opening',fmt(pt.ventPct,0)+'% · unavailable');
+    } else {
+      animateTemperature(pt.airTemp);
+      write('monitor-wall',fmt(pt.massTemp));
+      write('monitor-flow',fmt(pt.airflowM3s*1000)+' L/s');
+      write('metric-ach',fmt(pt.ach,2)+' h⁻¹');
+      write('monitor-temp',fmt(pt.airTemp)+' °C');
+      write('mass',fmt(pt.massTemp)+' °C');
+      write('monitor-opening',fmt(pt.ventPct,0)+'% · '+fmt(pt.openingFlowM3s*1000)+' L/s');
+      write('total',fmt(pt.airflowM3s*1000)+' L/s · '+fmt(pt.ach,2)+' h⁻¹');
+      write('boundary',fmt(pt.deltaPressurePa,2)+' Pa · '+fmt(pt.solar,0)+' W/m²');
+    }
+    write('ventValue',fmt(pt.ventPct,0)+'%');
+    $('#vent').value=pt.ventPct;
+    $('#vent').style.setProperty('--pct',pt.ventPct+'%');
+    write('monitor-outdoor',fmt(pt.outdoorTemp)+' °C');
+    write('monitor-rh',$('#weatherRH').value+'%');
+    renderScene();
+    renderProbe();
+    MDPCharts.move(cursor);
+  }
+  function refresh() {
+    $('#zone').value=zone;
+    write('binding',zone==='hall'?'Physical telemetry · '+$('#sensor-backend-status').textContent:
+      !zone || bindings[zone] ? activeRoom().name : 'No thermal scenario');
+    $('#thermal').hidden=!!zone && !bindings[zone];
+    $('#ventProblem').hidden=!activeResult().invalid;
+    $('#runSensitivity').disabled=activeResult().invalid;
+    write('monitor-room-title',activeRoom().name);
+    write('sensitivityRoom',activeRoom().name+' · change in final air temperature when one parameter varies.');
+    $('#sensitivityResults').replaceChildren();
+    appliances();
+    plot();
+    renderFrame();
+    renderScenarios();
+  }
+  function choose(key,probe=false) {
+    zone=key;
+    inspecting=probe;
+    if (bindings[key]) {
+      activeRoomId=bindings[key];
+      renderRoomCards();
+    }
+    if (probe && !nodes[key].probe.classList.contains('offline') && key!=='hall') pulse(nodes[key].probe);
+    if (probe) expand(false);
+    refresh();
+    if (!motion.matches) $('#inspectBody').animate([{opacity:.45,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:250});
   }
 
-  document.addEventListener('DOMContentLoaded', init, { once: true });
+  function stop() {
+    clearInterval(playback);
+    playback=null;
+    $('#runSimulation').hidden=false;
+    $('#pauseSimulation').hidden=true;
+    write('playLab','Run simulation');
+    write('runStatus','Paused at '+$('#simClock').textContent);
+  }
+  function recalculate() {
+    stop();
+    results=calculate();
+    results.forEach((r,i)=>r.invalid=diverged(r,rooms[i]));
+    const failed=results.filter(r=>r.invalid).map(r=>r.roomName);
+    $('#runWarning').hidden=!failed.length;
+    write('runWarning',failed.length ? 'Unstable simulation for '+failed.join(', ')+'. Outputs withheld. Try a smaller vent area or lower wind speed.' : '');
+    cursor=Math.min(maxCursor(),cursor);
+    completed=cursor===maxCursor();
+    $('#time').max=maxCursor();
+    $('#ticks').innerHTML=Array.from({length:7},(_,i)=>`<span style="left:${i/6*100}%">${timeLabel(durationHours*i/6)}</span>`).join('');
+    refresh();
+  }
+  function seek(index) {
+    stop();
+    cursor=clamp(index,0,maxCursor());
+    if(cursor===maxCursor()) completed=true;
+    renderFrame();
+    renderScenarios();
+  }
+  function start() {
+    if (!$('#inputs').reportValidity()) return;
+    if (cursor>=maxCursor()) cursor=0;
+    completed=false;
+    $('#runSimulation').hidden=true;
+    $('#pauseSimulation').hidden=false;
+    write('playLab','Pause');
+    write('runStatus','Playing simulation');
+    renderScenarios();
+    playback=setInterval(()=>{
+      cursor=Math.min(maxCursor(),cursor+(durationHours===48?2:1));
+      renderFrame();
+      if (cursor%12===0) for (const name of Object.keys(bindings)) if(!nodes[name].probe.classList.contains('offline'))pulse(nodes[name].probe);
+      if(cursor===maxCursor()) {
+        stop();
+        completed=true;
+        write('runStatus','Simulation complete');
+        renderScenarios();
+      }
+    },60);
+  }
+
+  function expand(on) {
+    $('.workspace').classList.toggle('expanded',on);
+    $('#expand').setAttribute('aria-pressed',on);
+    $('#expand').setAttribute('aria-label',on?'Restore room inspector':'Expand drawing');
+    $('#expand').title=$('#expand').getAttribute('aria-label');
+  }
+
+  function bindDrawing() {
+    const stage=$('#stage'), drawing=$('.drawing');
+    let scale=1, dx=0, dy=0, drag=null, moved=false;
+    function zoom(next) {
+      scale=clamp(next,1,2.5);
+      const xLimit=drawing.offsetWidth*(scale-1)/2, yLimit=drawing.offsetHeight*(scale-1)/2;
+      dx=clamp(dx,-xLimit,xLimit);
+      dy=clamp(dy,-yLimit,yLimit);
+      stage.classList.toggle('magnified',scale>1);
+      drawing.style.setProperty('--zoom',scale);
+      drawing.style.setProperty('--dx',dx+'px');
+      drawing.style.setProperty('--dy',dy+'px');
+      write('zoomReset',Math.round(scale*100)+'%');
+      $('#minus').disabled=scale<=1;
+      $('#plus').disabled=scale>=2.5;
+    }
+    $('#plus').onclick=()=>zoom(scale+.25);
+    $('#minus').onclick=()=>zoom(scale-.25);
+    $('#zoomReset').onclick=()=>zoom(1);
+    $('#expand').onclick=()=>{expand(!$('.workspace').classList.contains('expanded'));zoom(1)};
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){expand(false);zoom(1)}});
+    new ResizeObserver(()=>zoom(scale)).observe(stage);
+    stage.onpointerdown=e=>{
+      moved=false;
+      if (scale>1) drag={x:e.clientX,y:e.clientY,dx,dy};
+    };
+    stage.onpointermove=e=>{
+      if(!drag || Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;
+      moved=true;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('dragging');
+      dx=drag.dx+e.clientX-drag.x;dy=drag.dy+e.clientY-drag.y;
+      zoom(scale);
+    };
+    stage.onpointerup=stage.onpointercancel=()=>{drag=null;stage.classList.remove('dragging')};
+    stage.addEventListener('click',e=>{
+      if (moved && e.detail) {e.stopPropagation();return}
+      const probe=e.target.closest('[data-probe]');
+      const target=e.target.closest('[data-room],[data-space]');
+      if (probe) choose(probe.dataset.probe,true);
+      else if (target) choose(target.dataset.room||target.dataset.space);
+    },true);
+    stage.addEventListener('keydown',e=>{
+      if(e.target.dataset.probe && (e.key==='Enter'||e.key===' ')) {
+        e.preventDefault();choose(e.target.dataset.probe,true);
+      }
+    });
+    $$('button[data-layer]').forEach(btn=>btn.onclick=()=>setLayer(btn.dataset.layer));
+    $('#zone').onchange=e=>choose(e.target.value);
+    window.addEventListener('mdp:apartment-update',appliances);
+    window.addEventListener('mdp:sensor-update',e=>{
+      if(e.detail.motion!=null) pulse(nodes.hall.probe);
+    });
+    new MutationObserver(()=>{
+      if(zone==='hall')write('binding','Physical telemetry · '+$('#sensor-backend-status').textContent);
+      setLayer(layer);
+    }).observe($('#sensor-backend-status'),{childList:true});
+  }
+
+  function bindInputs() {
+    const form=$('#inputs');
+    form.onsubmit=event=>event.preventDefault();
+    form.querySelectorAll('input').forEach(input=>input.required=true);
+    form.onchange=event=>{
+      const input=event.target;
+      if(input.type==='number' && !input.validity.valid){
+        input.value=input.defaultValue;
+        return;
+      }
+      input.defaultValue=input.value;
+      if(input.matches('[data-preset]'))return applyPreset(event);
+      if(input.matches('[data-prop]'))return roomInputChanged(event);
+      if(input.id==='placement') {
+        const old=zoneOf(activeRoomId);
+        const next=input.value;
+        if(old)bindings[old]=bindings[next]||null;
+        if(next)bindings[next]=activeRoomId;
+        zone=next;
+        refresh();return;
+      }
+      if(input.id==='labDuration') $('#duration').value=input.value;
+      recalculate();
+    };
+    $('#roomConfigList').onclick=e=>{if(e.target.dataset.remove)removeRoom(e.target.dataset.remove)};
+    $('#addRoom').onclick=addRoom;
+    $('#activeRoom').onchange=e=>{
+      activeRoomId=e.target.value;
+      zone=zoneOf(activeRoomId);
+      inspecting=false;
+      renderRoomCards();refresh();
+    };
+    $('#duration').onchange=e=>{$('#labDuration').value=e.target.value;recalculate()};
+    $('#time').oninput=e=>seek(Number(e.target.value));
+    $('#vent').oninput=e=>{
+      const field=$('[data-prop="openingPct"]');
+      field.value=field.defaultValue=e.target.value;
+      activeRoom().openingPct=Number(e.target.value);
+      recalculate();
+    };
+    $('#runSimulation').onclick=()=>{start();$('#pauseSimulation').focus({preventScroll:true})};
+    $('#pauseSimulation').onclick=()=>{stop();$('#runSimulation').focus({preventScroll:true})};
+    $('#playLab').onclick=()=>playback?stop():start();
+    $('#resetSimulation').onclick=$('#resetLab').onclick=()=>{completed=false;seek(0)};
+    $('#saveScenario').onclick=saveScenario;
+    $('#clearComparisons').onclick=()=>{savedScenarios=[];renderScenarios()};
+    $('#runSensitivity').onclick=calculateSensitivity;
+  }
+
+  function init() {
+    MDPArchitecture.mount();
+    for (const [name,title] of Object.entries(spaces)) {
+      $('#zone').add(new Option(title,name));
+      const floor=$('.space[data-space="'+name+'"]');
+      nodes[name]={
+        floor, heat:$('.heat',floor), flow:$('[data-flow="'+name+'"]'),
+        sash:$('[data-vent="'+name+'"] .sash'),leader:$('[data-leader="'+name+'"]'),
+        probe:$('[data-probe="'+name+'"]'),button:$('[data-room="'+name+'"]'),
+        value:$('[data-room="'+name+'"] b')
+      };
+    }
+    const lab=new Option('Lab only','');
+    lab.hidden=true;
+    $('#zone').add(lab);
+    for(const id of ['overview','monitor','temperature','ach'])charts[id]=MDPCharts.setup(id,seek);
+    renderDatasets();
+    renderRoomCards();
+    bindDrawing();
+    bindInputs();
+    cursor=14*12;
+    recalculate();
+    completed=true; // The initial example is a full run, viewed at 14:00.
+    renderScenarios();
+    setLayer('architecture');
+
+    const nav=$$('nav a');
+    const observer=new IntersectionObserver(entries=>{
+      const entry=entries.find(e=>e.isIntersecting);
+      if(!entry)return;
+      nav.forEach(link=>link.hash==='#'+entry.target.id?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
+    },{rootMargin:'-18% 0px -65% 0px'});
+    nav.forEach(link=>observer.observe($(link.hash)));
+    window.MDPDashboardAPI=Object.freeze({
+      getScenarioSnapshot:()=>({
+        source:'deterministic_simulation_inputs',results_current:true,
+        rooms:rooms.map(room=>({...room})),weather:{...weather},durationHours
+      })
+    });
+  }
+  // The drawing must exist when the apartment controller attaches its listeners.
+  document.addEventListener('DOMContentLoaded',init,{once:true});
+  window.addEventListener('load',appliances,{once:true});
 })();

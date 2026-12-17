@@ -5,8 +5,8 @@ Status is based on files present in the inspected workspace and features impleme
 ## Completed
 
 - Preserved the existing `research/datasets/` foundation and its raw archives.
-- Added a responsive, dependency-free dashboard with Overview, Digital Twin, Room Monitoring, Dataset Research, Simulation Lab and Model Guide sections.
-- Added an interactive SVG apartment floor plan for the living room, kitchen, hall and bedroom.
+- Organized the dependency-free dashboard into Digital twin, Simulation lab, Systems and Research. The room inspector and model guide are integrated into these workspaces.
+- Added a responsive SVG cutaway of the living room, kitchen, hall and bedroom with architecture, temperature, airflow and sensor views.
 - Added eight keyboard-accessible appliance controls whose states update the floor plan and nominal electrical load together.
 - Added session kWh integration based on active modeled watts and elapsed time, with a session timer and reset.
 - Added an optional read-only telemetry adapter for `gas_level` and `motion`, including connection status, latest-update information and retry. It makes no request while the endpoint is blank and displays no generated sensor values.
@@ -43,6 +43,15 @@ Status is based on files present in the inspected workspace and features impleme
 - Check energy-balance behaviour, numerical stability and sensitivity over the intended parameter range.
 - Compare the model against held-out prototype episodes and report uncertainty before making control claims.
 
+## Architectural interface update · 17 December 2026
+
+- `dashboard/index.html` and `dashboard/styles.css` define the workspace, room inspector, timeline, local controls, research index, responsive layouts and reduced-motion presentation.
+- `dashboard/architecture.js` projects the original four-space plan and openings into a furnished SVG cutaway. The room assignments are documented in [Digital twin integration](DIGITAL_TWIN_INTEGRATION.md).
+- `dashboard/app.js` connects room and probe selection, vent controls, playback, layers and comparisons. `dashboard/charts.js` draws the curves and shares the sample cursor with the simulation clock.
+- `dashboard/apartment-twin.js` synchronizes both HTML control sets with the SVG devices. The solver, load calculations, adapter contracts, configuration and research files retain their original behaviour.
+
 ## Verification performed
 
-The repository has one initial Git commit and no prior apartment implementation or deleted simulation files to recover. The attachment folder contained the written brief but no separate screenshot. The implementation uses local HTML/CSS/JavaScript and has no package manifest, build step, or external runtime dependency; no existing automated test suite was present. Node syntax checks passed. Isolated DOM harnesses verified appliance toggles, energy integration and reset; sensor disconnect/response handling; and AI registration/output validation. A static HTML check found unique IDs, all four rooms and all local links. The local-file browser preview was blocked by the browser URL policy, so this restoration has not had a visual browser check. The dataset archive verifier previously confirmed all seven acquired local files.
+No automated test suite was present in the repository. JavaScript syntax checks and local Chrome tests passed using the standalone page and the Python HTTP server. Rendered screenshots were inspected at desktop, tablet and phone sizes. Checks covered room and probe selection, chart keyboard access, layers, reduced motion, vent and airflow response, eight appliances, energy reset, playback, all durations, scenario management up to six rooms, sensitivity calculations, research filters and offline operation. Displayed values were compared with direct solver output. Browser checks reported no JavaScript errors. Temporary test fixtures exercised telemetry success and failure and predictor registration. Hardware and model accuracy remain unverified.
+
+Some combinations of high wind and large openings can destabilize the existing one-minute explicit integration. For example, the larger-opening scenario at 20 m/s and 100% opening can diverge. The interface flags nonfinite temperatures, values below absolute zero and temperatures above a conservative all-gains-to-air bound. It omits those results and disables saving until inputs recover. This check catches gross failures only. The solver and time step remain unchanged.

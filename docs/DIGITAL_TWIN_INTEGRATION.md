@@ -1,12 +1,25 @@
 # Digital apartment twin and integration boundaries
 
-## Recovery findings
+## Integration scope
 
-The inspected Git repository contains one commit (`bad44a6`, `initial commit`) and no earlier branches or deleted apartment simulation files. The attachment folder contains the written task brief but no separate floor-plan screenshot. There was no frontend framework, backend service, firmware, Wokwi project, AI model code, or trained model artifact to recover. The apartment below is a new implementation of the requested interaction, integrated into the existing static research dashboard. The research archive and deterministic thermal simulator remain in place.
+The dashboard runs as local HTML, CSS, SVG and JavaScript. The research archive, electrical simulation, thermal solver, sensor adapter and optional predictor have separate data sources.
 
 ## Apartment simulation
 
-`dashboard/index.html` contains a vector floor plan for the living room, kitchen, hall, and bedroom. The appliance marks are interactive SVG controls with keyboard support; the adjacent HTML controls expose the same state.
+`dashboard/architecture.js` draws the apartment once. `dashboard/app.js` maps the existing scenarios to its spaces by stable scenario ID. The initial assignments are visual conventions for the demonstration.
+
+| Space | Initial assignment | Interpretation |
+| --- | --- | --- |
+| Living room | B · reference concrete | Simulated air and envelope temperatures |
+| Kitchen | C · larger opening | Simulated air and envelope temperatures |
+| Bedroom | A · lower-mass wall | Simulated air and envelope temperatures |
+| Hall | No thermal model | Schematic motion marker for the optional MPU6050 field |
+
+Use **Simulation lab → Display in** to change the mapping. Assigning to an occupied space swaps the two assignments. A displaced scenario without a space remains available in the lab. Removing a scenario leaves its place unassigned. The lab supports one to six independent scenarios.
+
+The plan keeps its proportions when you edit dimensions. Adjacent spaces do not exchange heat or air in this solver. The window sash follows the opening input. The animated lines reflect the magnitude of estimated opening flow. Their paths and travel direction are illustrative. Total flow and air changes include background infiltration. Thermal markers represent simulated room air. The backend provides no confirmed physical sensor coordinates.
+
+Use the SVG appliances with a pointer, Enter or Space. The inspector and **Systems** share the same state. All three control surfaces preserve keyboard focus during switching.
 
 The example appliance ratings in `dashboard/apartment-twin.js` are explicit nominal assumptions: living light 12 W, living fan 55 W, television 90 W, kitchen light 14 W, refrigerator 110 W, kitchen extractor 35 W, bedroom light 10 W, and bedroom fan 55 W. Initial ON states are demo inputs. Electrical load is the sum of the ratings for ON appliances. They are not readings from a meter and do not switch real devices.
 
