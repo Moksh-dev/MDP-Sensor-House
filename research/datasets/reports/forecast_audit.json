@@ -1,0 +1,795 @@
+{
+  "schema": 1,
+  "source_sha256": {
+    "appliances+energy+prediction.zip": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+    "IOB_TestHouse_Ventilation_WindowOpenings_MetabolicCO2_v2.zip": "5b2427e58f207dcb26eab61f4befd573bd360dd520d6a59fc368f17cb5fbedd0",
+    "annex81_six_buildings_v3.zip": "5e7652e23e33220f3211e959942e336b71078095a0aef9457917efe50dba316b",
+    "Complete_data.csv": "1d99bb4475c55b49f2f623b196b77f8f644febfa4b14a51c8cc9ac346d49bfc7",
+    "Complete_data.xlsx": "c60f4a59597333cae246d9ff7f4d3a5288a899baa2772494fb506f49e3d023c2",
+    "Guide.pdf": "3f59899c35d01fc896c66720562f075af3a88e1337aa43ad17c8d1fbb02cce71",
+    "Guide.xlsx": "584f6df282c044ccec79f054cae8943cd2467fe80e7f1c005bf20dca25758ee6"
+  },
+  "uci": {
+    "rows": 19735,
+    "columns": 29,
+    "duplicate_rows": 0,
+    "missing_cells": 0,
+    "missing_by_field": {},
+    "complete_rows": 19735,
+    "first": "2016-01-11T17:00:00",
+    "last": "2016-05-27T18:00:00",
+    "repeated_timestamps": 0,
+    "backwards_steps": 0,
+    "modal_seconds": 600,
+    "nonmodal_steps": 0,
+    "largest_step_seconds": 600,
+    "time_only_rows": 0,
+    "ranges": {
+      "T2": [
+        16.1,
+        29.85667
+      ],
+      "RH_2": [
+        20.46333,
+        56.02667
+      ],
+      "T6": [
+        -6.065,
+        28.29
+      ],
+      "RH_6": [
+        1.0,
+        99.9
+      ],
+      "T_out": [
+        -5.0,
+        26.1
+      ]
+    },
+    "rh6_le_5": 1951,
+    "rh6_ge_99_9": 751,
+    "identical_rv_columns": true,
+    "unchanged_t2_steps": 7249
+  },
+  "iob": {
+    "rows": 145425,
+    "columns": 73,
+    "duplicate_rows": 0,
+    "missing_cells": 900318,
+    "missing_by_field": {
+      "T_a": 3034,
+      "RH_a": 3034,
+      "P_a": 3034,
+      "S_GH": 3034,
+      "S_DH": 3034,
+      "S_BN": 3034,
+      "S_Al": 3034,
+      "S_Az": 3034,
+      "T_SC": 92,
+      "RH_SC": 92,
+      "AS_SC": 92,
+      "CO2_SC": 92,
+      "CO2_Ext": 92,
+      "RH_E_210": 92,
+      "T_E_210": 92,
+      "RH_E_70": 92,
+      "T_E_70": 92,
+      "AS_E_210": 92,
+      "AS_E_140": 92,
+      "CO2_E_140": 92,
+      "CO2_E_70": 92,
+      "CO2_E_210": 92,
+      "AS_IndoorLR_150": 92,
+      "AD_IndoorLR_150": 92,
+      "T_W_210": 92,
+      "RH_W_210": 92,
+      "AS_W_210": 92,
+      "T_W_70": 92,
+      "RH_W_70": 92,
+      "CO2_W_70": 92,
+      "CO2_W_140": 92,
+      "CO2_W_210": 92,
+      "AS_W_140": 92,
+      "T_N_70": 92,
+      "RH_N_70": 92,
+      "AS_N_210": 92,
+      "CO2_N_140": 92,
+      "CO2_N_210": 92,
+      "T_N_210": 92,
+      "RH_N_210": 92,
+      "AS_N_140": 92,
+      "CO2_N_70": 92,
+      "AS_DoorK_150": 92,
+      "AD_DoorK_150": 92,
+      "AS_Ext_N_150": 103380,
+      "AD_Ext_N_150": 103380,
+      "AS_Ext_E_150": 127570,
+      "AD_Ext_E_150": 127570,
+      "AS_Ext_S_150": 97140,
+      "AD_Ext_S_150": 97140,
+      "AS_Ext_W_150": 108277,
+      "AD_Ext_W_150": 108277
+    },
+    "complete_rows": 0,
+    "first": "2023-05-26T00:00:00",
+    "last": "2023-09-03T23:59:00",
+    "repeated_timestamps": 0,
+    "backwards_steps": 0,
+    "modal_seconds": 60,
+    "nonmodal_steps": 3,
+    "largest_step_seconds": 840,
+    "time_only_rows": 0,
+    "ranges": {
+      "T_E_70": [
+        19.36,
+        33.8
+      ],
+      "RH_E_70": [
+        29.15,
+        66.09
+      ],
+      "T_a": [
+        9.72,
+        40.0
+      ],
+      "RH_a": [
+        22.23,
+        98.5
+      ],
+      "S_GH": [
+        0.0,
+        1367.45
+      ],
+      "T_W_70": [
+        19.58,
+        34.89
+      ],
+      "WS": [
+        0.0,
+        12.15
+      ],
+      "Q_MV_in": [
+        21.2,
+        21.2
+      ],
+      "CO2_E_70": [
+        438.5,
+        2268.0
+      ]
+    },
+    "missing_minutes_before": {
+      "2023-06-08T07:10:00": 1,
+      "2023-07-17T06:47:00": 13,
+      "2023-07-31T15:14:00": 1
+    },
+    "missing_runs": {
+      "T_a": {
+        "runs": 1,
+        "first_missing": "2023-06-10T05:01:00",
+        "last_missing": "2023-06-12T07:34:00"
+      },
+      "T_E_70": {
+        "runs": 1,
+        "first_missing": "2023-07-12T13:22:00",
+        "last_missing": "2023-07-12T14:53:00"
+      }
+    },
+    "complete_core_rows": 142299,
+    "exterior_missing": 872734,
+    "exterior_values_per_row": {
+      "2": 145333,
+      "0": 92
+    },
+    "constants": {
+      "Met_Mean_P": "18",
+      "Door_K": "True",
+      "Door_LR": "False",
+      "Q_MV_in": "21.2",
+      "V_LR": "66.4",
+      "V_K": "18.6"
+    },
+    "configurations": {
+      "Closed": 77971,
+      "Cross_NS": 25387,
+      "Cross_EW": 24602,
+      "Single_S": 17465
+    },
+    "configuration_patterns": {
+      "Closed": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "Cross_EW": [
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "Cross_NS": [
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "Single_S": [
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "window_order": [
+      "Win_N",
+      "Win_E",
+      "Win_S",
+      "Win_W"
+    ],
+    "isopen_disagreements": 0,
+    "transitions": 606,
+    "minutes_by_hour": {
+      "0": 6060,
+      "1": 6060,
+      "2": 6060,
+      "3": 6060,
+      "4": 6060,
+      "5": 6060,
+      "6": 6047,
+      "7": 6059,
+      "8": 6060,
+      "9": 6060,
+      "10": 6060,
+      "11": 6060,
+      "12": 6060,
+      "13": 6060,
+      "14": 6060,
+      "15": 6059,
+      "16": 6060,
+      "17": 6060,
+      "18": 6060,
+      "19": 6060,
+      "20": 6060,
+      "21": 6060,
+      "22": 6060,
+      "23": 6060
+    },
+    "open_minutes_by_hour": {
+      "0": 5640,
+      "1": 5640,
+      "2": 5640,
+      "3": 5640,
+      "4": 986,
+      "5": 5794,
+      "6": 992,
+      "7": 18,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 1598,
+      "15": 915,
+      "16": 16,
+      "17": 4886,
+      "18": 4980,
+      "19": 4980,
+      "20": 2809,
+      "21": 5640,
+      "22": 5640,
+      "23": 5640
+    },
+    "negative_speed_cells": 360118,
+    "exterior_direction_outside_0_360": 315,
+    "june22_co2_ext": {
+      "count": 1440,
+      "min": 463.7,
+      "max": 628.2,
+      "equal_450": 0
+    }
+  },
+  "annex81": {
+    "rows": 268932,
+    "missing_cells": 168501,
+    "files": {
+      "ds1-PRBS-5min.csv": {
+        "rows": 2304,
+        "columns": 24,
+        "duplicate_rows": 0,
+        "missing_cells": 2232,
+        "missing_by_field": {
+          "Tv_sup": 1116,
+          "Tv_ext": 1116
+        },
+        "complete_rows": 1188,
+        "first": "2020-04-06T00:00:00+01:00",
+        "last": "2020-04-13T23:55:00+01:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 300,
+        "time_only_rows": 0
+      },
+      "ds2-detailed-PT1M.csv": {
+        "rows": 27989,
+        "columns": 35,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "missing_by_field": {},
+        "complete_rows": 27989,
+        "first": "2019-02-21T18:02:00+00:00",
+        "last": "2019-03-13T04:30:00+00:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 60,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 60,
+        "time_only_rows": 0
+      },
+      "ds2-detailed-PT30M.csv": {
+        "rows": 933,
+        "columns": 35,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "missing_by_field": {},
+        "complete_rows": 933,
+        "first": "2019-02-21T18:30:00+00:00",
+        "last": "2019-03-13T04:30:00+00:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 1800,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 1800,
+        "time_only_rows": 0
+      },
+      "ds2-detailed-PT5M.csv": {
+        "rows": 5598,
+        "columns": 35,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "missing_by_field": {},
+        "complete_rows": 5598,
+        "first": "2019-02-21T18:05:00+00:00",
+        "last": "2019-03-13T04:30:00+00:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 300,
+        "time_only_rows": 0
+      },
+      "ds2-minimal-PT30M-including-forecasts.csv": {
+        "rows": 1342,
+        "columns": 200,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "missing_by_field": {},
+        "complete_rows": 1342,
+        "first": "2019-02-10T11:30:00+00:00",
+        "last": "2019-03-13T04:30:00+00:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 1800,
+        "nonmodal_steps": 1,
+        "largest_step_seconds": 241200,
+        "time_only_rows": 0
+      },
+      "ds3-5MinPRBS1.csv": {
+        "rows": 1691,
+        "columns": 62,
+        "duplicate_rows": 0,
+        "missing_cells": 667,
+        "missing_by_field": {
+          "T0": 655,
+          "S1": 12
+        },
+        "complete_rows": 1024,
+        "first": "2009-02-05T14:26:00",
+        "last": "2009-02-11T11:16:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 300,
+        "time_only_rows": 0
+      },
+      "ds3-5MinPRBS2.csv": {
+        "rows": 1622,
+        "columns": 62,
+        "duplicate_rows": 0,
+        "missing_cells": 374,
+        "missing_by_field": {
+          "T0": 374
+        },
+        "complete_rows": 1248,
+        "first": "2009-02-27T21:03:00",
+        "last": "2009-03-05T12:08:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 300,
+        "time_only_rows": 0
+      },
+      "ds3-5MinTHERM1.csv": {
+        "rows": 2988,
+        "columns": 62,
+        "duplicate_rows": 0,
+        "missing_cells": 642,
+        "missing_by_field": {
+          "T0": 180,
+          "S1": 35,
+          "S5": 22,
+          "P": 313,
+          "G": 23,
+          "Ta": 23,
+          "Wd": 23,
+          "Ws": 23
+        },
+        "complete_rows": 2480,
+        "first": "2009-02-16T23:03:45",
+        "last": "2009-02-27T07:58:45",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 300,
+        "time_only_rows": 0
+      },
+      "ds3-5MinTHERM2.csv": {
+        "rows": 3936,
+        "columns": 62,
+        "duplicate_rows": 0,
+        "missing_cells": 49,
+        "missing_by_field": {
+          "T0": 5,
+          "S1": 42,
+          "S6": 1,
+          "P": 1
+        },
+        "complete_rows": 3887,
+        "first": "2009-03-06T16:03:45",
+        "last": "2009-03-20T07:58:45",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 300,
+        "time_only_rows": 0
+      },
+      "ds3-5MinTHERM3.csv": {
+        "rows": 5424,
+        "columns": 62,
+        "duplicate_rows": 0,
+        "missing_cells": 1624,
+        "missing_by_field": {
+          "T0": 1233,
+          "T1": 11,
+          "T2": 11,
+          "T3": 11,
+          "T4": 11,
+          "T5": 11,
+          "T6": 11,
+          "T7": 11,
+          "H0": 11,
+          "H1": 11,
+          "H2": 11,
+          "H3": 11,
+          "H4": 11,
+          "H5": 11,
+          "H6": 11,
+          "H7": 11,
+          "S0": 11,
+          "S1": 11,
+          "S2": 11,
+          "S3": 11,
+          "S4": 94,
+          "S5": 11,
+          "S6": 11,
+          "S7": 11,
+          "P": 11,
+          "G": 11,
+          "Ta": 11,
+          "Wd": 11,
+          "Ws": 11
+        },
+        "complete_rows": 4181,
+        "first": "2009-03-23T12:03:45",
+        "last": "2009-04-11T07:58:45",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 300,
+        "time_only_rows": 0
+      },
+      "ds4-Varennes-library.csv": {
+        "rows": 5760,
+        "columns": 17,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "missing_by_field": {},
+        "complete_rows": 5760,
+        "first": "2018-01-01T00:00:00",
+        "last": "2018-03-01T23:45:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 900,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 900,
+        "time_only_rows": 0,
+        "ranges": {
+          "T_int": [
+            17.597,
+            23.207
+          ],
+          "T_ext": [
+            -24.472,
+            8.88
+          ],
+          "T_slab": [
+            19.704,
+            22.79
+          ],
+          "T_diff": [
+            -43.143,
+            -13.028
+          ]
+        },
+        "max_abs_discrepancy_c": {
+          "indoor_minus_outdoor": 86.286,
+          "outdoor_minus_indoor": 0.001
+        }
+      },
+      "ds5-cella-state.csv": {
+        "rows": 47544,
+        "columns": 19,
+        "duplicate_rows": 0,
+        "missing_cells": 61603,
+        "missing_by_field": {
+          "ra_plugload_power_W": 3433,
+          "ra_light_power_W": 3433,
+          "ra_fan_power_W": 3433,
+          "ra_hwp_power_W": 3433,
+          "ra_chwp_power_W": 3433,
+          "ra_hw_th_load_W": 3433,
+          "ra_chw_th_load_W": 3433,
+          "ra_sup_air_flow_cmh": 3433,
+          "ra_sup_air_temp_C": 3433,
+          "ra_zone_air_temp1_C": 3433,
+          "ra_zone_air_temp2_C": 3433,
+          "ra_licor_desk1_1_lux": 3433,
+          "ra_licor_desk2_1_lux": 3433,
+          "ra_licor_desk3_1_lux": 3433,
+          "ra_licor_desk4_1_lux": 3433,
+          "ra_licor_desk5_1_lux": 3433,
+          "ra_licor_desk6_1_lux": 3433,
+          "ra_battery_soc_percentage": 3242
+        },
+        "complete_rows": 44081,
+        "first": "2020-07-09T11:01:00",
+        "last": "2020-08-11T11:24:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 60,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 60,
+        "time_only_rows": 3212,
+        "longest_time_only_run": {
+          "rows": 3145,
+          "first": "2020-07-17T17:01:00",
+          "last": "2020-07-19T21:25:00"
+        }
+      },
+      "ds5-cellb-state.csv": {
+        "rows": 47545,
+        "columns": 19,
+        "duplicate_rows": 0,
+        "missing_cells": 61621,
+        "missing_by_field": {
+          "rb_plugload_power_W": 3434,
+          "rb_light_power_W": 3434,
+          "rb_fan_power_W": 3434,
+          "rb_hwp_power_W": 3434,
+          "rb_chwp_power_W": 3434,
+          "rb_hw_th_load_W": 3434,
+          "rb_chw_th_load_W": 3434,
+          "rb_sup_air_flow_cmh": 3434,
+          "rb_sup_air_temp_C": 3434,
+          "rb_zone_air_temp1_C": 3434,
+          "rb_zone_air_temp2_C": 3434,
+          "rb_licor_desk1_1_lux": 3434,
+          "rb_licor_desk2_1_lux": 3434,
+          "rb_licor_desk3_1_lux": 3434,
+          "rb_licor_desk4_1_lux": 3434,
+          "rb_licor_desk5_1_lux": 3434,
+          "rb_licor_desk6_1_lux": 3434,
+          "rb_battery_soc_percentage": 3243
+        },
+        "complete_rows": 44081,
+        "first": "2020-07-09T11:00:00",
+        "last": "2020-08-11T11:24:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 60,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 60,
+        "time_only_rows": 3213,
+        "longest_time_only_run": {
+          "rows": 3145,
+          "first": "2020-07-17T17:01:00",
+          "last": "2020-07-19T21:25:00"
+        }
+      },
+      "ds5-external.csv": {
+        "rows": 47544,
+        "columns": 5,
+        "duplicate_rows": 0,
+        "missing_cells": 13547,
+        "missing_by_field": {
+          "oat_C": 3435,
+          "diffused_irradiance_Wm2": 3435,
+          "global_irradiance_Wm2": 3435,
+          "pv_generation_scaled_W": 3242
+        },
+        "complete_rows": 44080,
+        "first": "2020-07-09T11:01:00",
+        "last": "2020-08-11T11:24:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 60,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 60,
+        "time_only_rows": 3213,
+        "longest_time_only_run": {
+          "rows": 3145,
+          "first": "2020-07-17T17:01:00",
+          "last": "2020-07-19T21:25:00"
+        }
+      },
+      "ds5-setpoints.csv": {
+        "rows": 47545,
+        "columns": 7,
+        "duplicate_rows": 0,
+        "missing_cells": 26142,
+        "missing_by_field": {
+          "rb_sup_air_flow_sp_cmh": 3434,
+          "rb_sup_air_temp_sp_C": 3434,
+          "rb_battery_rate_W": 3243,
+          "ra_zone_temp_hsp_C": 6394,
+          "ra_zone_temp_csp_C": 6394,
+          "ra_battery_rate_W": 3243
+        },
+        "complete_rows": 40915,
+        "first": "2020-07-09T11:00:00",
+        "last": "2020-08-11T11:24:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 60,
+        "nonmodal_steps": 0,
+        "largest_step_seconds": 60,
+        "time_only_rows": 3166,
+        "longest_time_only_run": {
+          "rows": 3145,
+          "first": "2020-07-17T17:01:00",
+          "last": "2020-07-19T21:25:00"
+        }
+      },
+      "ds6-Case1.csv": {
+        "rows": 9792,
+        "columns": 6,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "missing_by_field": {},
+        "complete_rows": 9792,
+        "first": "2018-12-11T00:04:00",
+        "last": "2019-01-13T23:55:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 10,
+        "largest_step_seconds": 360,
+        "time_only_rows": 0,
+        "rh_outside_0_100": {
+          "Supply air relative humidity (%)": 610,
+          "Room air relative humidity (%)": 0
+        },
+        "ranges": {
+          "Supply air relative humidity (%)": [
+            57.73,
+            100.03
+          ],
+          "Room air relative humidity (%)": [
+            56.07,
+            88.06
+          ]
+        }
+      },
+      "ds6-Case2.csv": {
+        "rows": 9375,
+        "columns": 6,
+        "duplicate_rows": 0,
+        "missing_cells": 0,
+        "missing_by_field": {},
+        "complete_rows": 9375,
+        "first": "2019-02-16T00:02:00",
+        "last": "2019-03-20T16:55:00",
+        "repeated_timestamps": 0,
+        "backwards_steps": 0,
+        "modal_seconds": 300,
+        "nonmodal_steps": 959,
+        "largest_step_seconds": 1440,
+        "time_only_rows": 0,
+        "rh_outside_0_100": {
+          "Supply air relative humidity (%)": 411,
+          "Room air relative humidity (%)": 0
+        },
+        "ranges": {
+          "Supply air relative humidity (%)": [
+            61.99,
+            100.03
+          ],
+          "Room air relative humidity (%)": [
+            55.91,
+            84.41
+          ]
+        }
+      }
+    }
+  },
+  "zenodo": {
+    "rows": 49,
+    "columns": 95,
+    "duplicate_rows": 0,
+    "missing_cells": 98,
+    "missing_by_field": {
+      "Fans": 49,
+      "SM90_8 (ICTV1I!)": 49
+    },
+    "complete_rows": 0,
+    "distinct_std_order": 26,
+    "distinct_factor_combinations": 49,
+    "footer_notes": 3,
+    "factors": {
+      "Radiation": {
+        "0": 18,
+        "700": 17,
+        "350": 14
+      },
+      "Temperature": {
+        "35": 19,
+        "15": 15,
+        "25": 15
+      },
+      "Slat angle": {
+        "0": 18,
+        "45": 16,
+        "90": 15
+      },
+      "Opening size": {
+        "5": 17,
+        "30": 16,
+        "15": 16
+      }
+    },
+    "opening_unit": "",
+    "annotated_channels": {
+      "?": 10,
+      "!": 4,
+      "-": 2
+    },
+    "temperature_review": {
+      "SM50_4 (IIST3N?)": 2
+    }
+  }
+}

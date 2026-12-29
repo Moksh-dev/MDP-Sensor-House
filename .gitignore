@@ -1,0 +1,5 @@
+# F01 outputs can be rebuilt locally from the verified UCI archive.
+/research/datasets/processed/f01/
+/ml/artifacts/f01/
+__pycache__/
+*.py[cod]

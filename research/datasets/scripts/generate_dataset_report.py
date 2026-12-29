@@ -50,6 +50,7 @@ def main() -> int:
         annex_rows = sum(item.get("rows", 0) for item in annex)
         annex_missing = sum(sum(item.get("missing_by_column", {}).values()) for item in annex)
         quality.append(f"- **IEA Annex 81:** {len(annex)} CSV files inside the nested archive, {annex_rows:,} rows combined and {annex_missing:,} missing cells; keep the six building studies and their different resolutions/schemas separate.")
+        quality.append("- The Annex count excludes the DS1 units row. DS4 uses month-first dates with two separators. DS6 uses day-first dates. See the [forecasting audit](../../../docs/ML_RESEARCH.md) for gaps and limitations.")
     if zenodo:
         notes = len(zenodo.get("footer_notes", []))
         quality.append(f"- **Zenodo 6187723:** {zenodo.get('rows'):,} experiment rows; {notes} explanatory footer notes are preserved separately in the inspection JSON. The first six factor fields have no units in the CSV units row; `Opening size` values need source-guide/record reconciliation before quantitative use.")

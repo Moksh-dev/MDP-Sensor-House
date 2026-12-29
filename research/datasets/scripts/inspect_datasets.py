@@ -24,10 +24,16 @@ def normal(value: str | None) -> str:
     return (value or "").strip()
 
 
-def parse_time(value: str) -> tuple[datetime | None, bool]:
+def parse_time(value: str, member: str | None = None) -> tuple[datetime | None, bool]:
     value = normal(value)
     if not value:
         return None, False
+    # Annex 81 uses different date orders. Varennes switches separators within the file.
+    filename = (member or "").rsplit("!", 1)[-1]
+    if filename == "ds4-Varennes-library.csv":
+        return datetime.strptime(value.replace(".", "/"), "%m/%d/%Y %H:%M"), False
+    if filename in {"ds6-Case1.csv", "ds6-Case2.csv"}:
+        return datetime.strptime(value, "%d/%m/%Y %H:%M"), False
     try:
         dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
         return dt, dt.tzinfo is not None
@@ -77,6 +83,11 @@ def inspect_stream(stream: TextIO, label: str, member: str | None = None) -> dic
     headers = first_header
     units_row: list[str] = []
     skipped_header_rows = 0
+    if (member or "").rsplit("!", 1)[-1] == "ds1-PRBS-5min.csv":
+        units_row = [h.strip() for h in next(reader, [])]
+        if len(units_row) != len(headers) or units_row[:3] != ["", "l/s", "l/s"]:
+            raise ValueError("Unexpected Annex 81 DS1 units row")
+        skipped_header_rows = 1
     if first_header and first_header[0].upper() == "RSD":
         semantic = [h.strip() for h in next(reader, [])]
         units_row = [h.strip() for h in next(reader, [])]
@@ -158,13 +169,15 @@ def inspect_stream(stream: TextIO, label: str, member: str | None = None) -> dic
             else:
                 duplicate_hashes.add(fingerprint)
         if time_col is not None:
-            dt, aware = parse_time(row[time_col])
+            dt, aware = parse_time(row[time_col], member)
             if dt:
                 if len(times) < 200_000:
                     times.append(dt)
                 aware_flags.add(aware)
 
     types = [infer_type(v) for v in samples]
+    if time_col is not None and len(times) == rows and rows:
+        types[time_col] = "datetime"
     time_deltas = [(b - a).total_seconds() for a, b in zip(times, times[1:]) if (b - a).total_seconds() > 0]
     cadence = "not applicable (no timestamp column)" if time_col is None else "event-based/irregular"
     if time_deltas:

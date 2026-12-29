@@ -2,6 +2,8 @@
 
 Research and demonstration workspace for thermal response and intelligent natural ventilation in a concrete-based room.
 
+**Current research milestone** · [F01 preprocessing report and commands](docs/F01_PREPROCESSING.md). The UCI living-room forecast tables are ready at 10, 30 and 60 minutes. The 30-minute horizon is primary. No model has been trained. The [Phase I audit](docs/ML_RESEARCH.md) documents the research design and evidence limits.
+
 ## Project areas
 
 - [`dashboard/`](dashboard/index.html) is a standalone, dependency-free research dashboard with the thermal simulator and an interactive apartment twin. Appliance load and session energy are simulated; physical sensor values appear only when a backend endpoint is configured.

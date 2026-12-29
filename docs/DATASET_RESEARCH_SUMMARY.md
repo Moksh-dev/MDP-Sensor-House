@@ -1,5 +1,7 @@
 # Dataset research summary
 
+The [29 December forecasting audit](ML_RESEARCH.md) checks field availability and study clocks against the original files. Its [aggregate results](../research/datasets/reports/forecast_audit.json) distinguish missing exterior probe positions from missing indoor measurements.
+
 ## Why public datasets were needed
 
 The project needs two types of evidence. Thermal-response data help describe how weather, envelope heat storage and internal gains affect indoor temperature over time. Ventilation studies add information about openings, airflow, air change or indoor air quality. A long temperature series by itself cannot show that opening a vent caused an improvement.
@@ -13,7 +15,7 @@ Four packages were acquired and inspected locally:
 | Dataset | What it contributes | Main limitation |
 |---|---|---|
 | IOB naturally ventilated test house V2 | 145,425 one-minute rows, 73 fields, weather, window/door states, CO₂, temperature, RH, air speed and mechanical ventilation | 900,318 missing cells; typical-use schedule rather than randomized interventions |
-| IEA Annex 81 six buildings V3 | 17 CSV files from six studies; routine operation and PRBS periods for dynamic response analysis | Different buildings, schemas, resolutions and missingness; mostly mechanical controls |
+| IEA Annex 81 six buildings V3 | 268,932 timestamped rows in 17 CSVs across six studies, including routine operation and programmed heating tests | Overlapping resolutions, parallel streams, missing periods and different control regimes |
 | UCI Appliances Energy Prediction | 19,735 rows, 29 columns including timestamp, 10-minute data and multiple indoor climate/weather fields | No explicit window or ventilation state |
 | Zenodo 6187723 double-skin façade | 49 controlled steady-state runs and 95 fields including airflow, temperatures and heat flux | Component mock-up rather than a room; opening-size encoding remains unresolved |
 

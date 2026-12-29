@@ -1,5 +1,13 @@
 # Development status
 
+## F01 preprocessing · 29 December 2026
+
+Moksh approved F01 after reproducing the audit. The [Phase II report](F01_PREPROCESSING.md) documents the training-ready UCI tables, partition boundaries, leakage tests and next commands. All 14 F01 tests passed. The 30-minute task has 11,553 training origins and 19,699 across all partitions. The first comparison awaits approval. No fitted predictor or UCI performance results exist.
+
+## Forecasting audit · 29 December 2026
+
+The [discovery report and research plan](ML_RESEARCH.md) cover source integrity, sensor placement, clock formats, missing data, ventilation schedule coverage, seven research hypotheses and the proposed evaluation. The audit and scanner now agree across 20 tables. Five tests cover parsing, measurement support and report consistency. The first collaboration checkpoint precedes feature processing and training. The simulation, telemetry and model bridge remain unchanged.
+
 Status is based on files present in the inspected workspace and features implemented in this demonstration. A visible placeholder does not count as a working hardware or backend connection.
 
 ## Completed
@@ -50,7 +58,7 @@ Status is based on files present in the inspected workspace and features impleme
 - `dashboard/app.js` connects room and probe selection, vent controls, playback, layers and comparisons. `dashboard/charts.js` draws the curves and shares the sample cursor with the simulation clock.
 - `dashboard/apartment-twin.js` synchronizes both HTML control sets with the SVG devices. The solver, load calculations, adapter contracts, configuration and research files retain their original behaviour.
 
-## Verification performed
+## Dashboard verification performed in December 2026
 
 No automated test suite was present in the repository. JavaScript syntax checks and local Chrome tests passed using the standalone page and the Python HTTP server. Rendered screenshots were inspected at desktop, tablet and phone sizes. Checks covered room and probe selection, chart keyboard access, layers, reduced motion, vent and airflow response, eight appliances, energy reset, playback, all durations, scenario management up to six rooms, sensitivity calculations, research filters and offline operation. Displayed values were compared with direct solver output. Browser checks reported no JavaScript errors. Temporary test fixtures exercised telemetry success and failure and predictor registration. Hardware and model accuracy remain unverified.
 

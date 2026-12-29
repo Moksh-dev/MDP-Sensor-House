@@ -24,7 +24,9 @@ Four datasets have been downloaded and verified: UCI Appliances Energy Predictio
 
 ## Reproduce
 
-Use Python 3.10 or newer. The scripts use the Python standard library; optional plots require `matplotlib` if installed. From the project root:
+To verify the existing files without downloading or overwriting anything, use the [Phase I audit commands](../../docs/ML_RESEARCH.md#reproduce-the-audit). The additional forecast audit uses pandas 3.0.5 and NumPy 2.5.3. It reads original files and reports aggregates only.
+
+The original acquisition and inspection workflow below uses Python 3.10 or newer. It can download files and rewrite reports. Run it from the project root when refreshing the archive.
 
 ```powershell
 python research/datasets/scripts/discover_datasets.py
